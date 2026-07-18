@@ -466,7 +466,7 @@ body{background:#172142}
 .skill-plant.flower i u{position:absolute;left:39px;bottom:7px;width:6px;height:72%;background:#4c9b4f;border:2px solid var(--ink);border-radius:5px;transform-origin:50% 100%;z-index:-1;text-decoration:none}.skill-plant.flower i u:first-of-type{height:72%;rotate:-24deg}.skill-plant.flower i u:last-of-type{height:59%;rotate:27deg}
 .skill-plant.flower i em{position:absolute;width:46px;height:46px;border:3px solid var(--ink);border-radius:50%;background:radial-gradient(circle,#ffd24a 0 8px,var(--petal) 9px 22px);clip-path:polygon(50% 0,63% 22%,85% 8%,83% 34%,100% 50%,77% 61%,91% 86%,63% 78%,50% 100%,38% 78%,10% 89%,23% 60%,0 50%,20% 35%,12% 9%,38% 22%);filter:drop-shadow(0 3px 0 rgba(32,33,63,.15))}
 .skill-plant.flower i em:nth-of-type(1){left:18px;top:-27px}.skill-plant.flower i em:nth-of-type(2){left:-4px;top:26%;scale:.78}.skill-plant.flower i em:nth-of-type(3){right:-3px;top:43%;scale:.68}
-.skill-plant.creativity{--leaf:#db4c75}.skill-plant.making{--leaf:#56b35a}.skill-plant.analytical{--petal:#ef6b61}.skill-plant.code{--petal:#f29b38}
+.skill-plant.creativity{--leaf:#db4c75}.skill-plant.analytical{--leaf:#ef6b61}.skill-plant.code{--leaf:#f29b38}.skill-plant.making{--leaf:#56b35a}
 .skill-plant b,.skill-plant span{position:absolute;left:0;right:0;opacity:0;transform:translateY(8px)}
 .skill-plant.grown b,.skill-plant.grown span{animation:plantLabel .45s ease-out calc(var(--delay,0s) + .72s) forwards}
 @keyframes plantLabel{to{opacity:1;transform:translateY(0)}}
@@ -719,8 +719,8 @@ body{background:#172142}
     <div class="skill-garden" style="left:4720px">
       <div class="sg-title">WHAT I CARRIED FORWARD</div>
       <div class="skill-plant tree creativity" style="--score:5;--delay:0s"><i><em></em></i><b>CREATIVITY</b><span>5/5</span></div>
-      <div class="skill-plant flower analytical" style="--score:4;--delay:.12s"><i><u></u><u></u><em></em><em></em><em></em></i><b>ANALYTICAL<br>THINKING</b><span>4/5</span></div>
-      <div class="skill-plant flower code" style="--score:3;--delay:.24s"><i><u></u><u></u><em></em><em></em><em></em></i><b>CODE</b><span>3/5</span></div>
+      <div class="skill-plant tree analytical" style="--score:4;--delay:.12s"><i><em></em></i><b>ANALYTICAL<br>THINKING</b><span>4/5</span></div>
+      <div class="skill-plant tree code" style="--score:3;--delay:.24s"><i><em></em></i><b>CODE</b><span>3/5</span></div>
       <div class="skill-plant tree making" style="--score:4;--delay:.36s"><i><em></em></i><b>MAKING THINGS<br>REAL</b><span>4/5</span></div>
     </div>
 
@@ -1007,8 +1007,9 @@ body{background:#172142}
           <path d="M30 45c-2-8 0-17 4-24 4-7 10-11 17-12 5-4 11-3 15 1 7-4 15-1 18 5 6 2 10 8 10 15-9-3-17-2-24 1-9 2-16-2-22-8-2 10-7 18-18 22Z" fill="#151519" stroke="#20213f" stroke-width="3" stroke-linejoin="round"/>
           <path d="M39 21c5-5 11-7 17-6M53 15c6-3 13-2 18 2M69 19c5-2 11 0 15 4" fill="none" stroke="#3e4049" stroke-width="2.5" stroke-linecap="round"/>
 
-          <path d="M31 61c4 5 7 10 8 17v9c4 10 11 16 21 19 10-3 17-9 21-19v-9c1-7 4-12 8-17l1 25c-2 15-11 24-24 28H54c-13-4-22-13-24-28Z" fill="#151519" stroke="#20213f" stroke-width="3" stroke-linejoin="round"/>
-          <ellipse cx="60" cy="82" rx="15" ry="13" fill="#dca179"/>
+          <path d="M31 61c4 5 7 11 8 18v9c3 12 10 20 21 25 11-5 18-13 21-25v-9c1-7 4-13 8-18l2 23c-1 16-10 28-23 35l-8 4-8-4C39 112 30 100 29 84Z" fill="#151519" stroke="#20213f" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M45 72c0 17 4 31 15 39 11-8 15-22 15-39Z" fill="#dca179"/>
+          <path d="M49 98q11 9 22 0c-1 11-5 19-11 24-6-5-10-13-11-24Z" fill="#151519"/>
 
           <path d="M39 49q8-5 17-1M64 48q9-4 17 1" fill="none" stroke="#151519" stroke-width="4" stroke-linecap="round"/>
           <ellipse cx="49" cy="58" rx="4.5" ry="5.5" fill="#fff"/>
@@ -1016,7 +1017,7 @@ body{background:#172142}
           <circle cx="49" cy="59" r="2.3" fill="#27212a"/><circle cx="71" cy="59" r="2.3" fill="#27212a"/>
           <circle cx="48.4" cy="58.2" r=".7" fill="#fff"/><circle cx="70.4" cy="58.2" r=".7" fill="#fff"/>
           <ellipse cx="60" cy="69" rx="7" ry="8" fill="#bf795c" stroke="#20213f" stroke-width="2"/>
-          <path d="M50 76q5-4 10 0M60 76q5-4 10 0" fill="none" stroke="#151519" stroke-width="3.1" stroke-linecap="round"/>
+          <path d="M60 76c-4-4-10-4-13 1 5 0 8 4 13 1 5 3 8-1 13-1-3-5-9-5-13-1Z" fill="#151519"/>
           <path d="M53 88q7 5 14 0" fill="none" stroke="#8f4d48" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
       </div>
