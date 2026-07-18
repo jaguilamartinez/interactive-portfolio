@@ -313,11 +313,6 @@ body{font-family:var(--body-font);color:var(--ink);background:#0b1030;overflow-x
 @keyframes flame{to{transform:scaleY(1.35)}}
 .rocket .tag{position:absolute;bottom:96px;left:50%;transform:translateX(-50%) rotate(-90deg);font-family:var(--px-font);font-size:8px;color:var(--ink);letter-spacing:1px}
 
-.portal{position:absolute;bottom:var(--ground-h);width:120px;height:150px;border-radius:60px/75px;background:conic-gradient(from 0deg,#7c5cff,#37f0ff,#ff4fa0,#7c5cff);border:5px solid var(--ink);animation:whirl 3.2s linear infinite;display:flex;align-items:center;justify-content:center;box-shadow:0 0 34px rgba(124,92,255,.6)}
-@keyframes whirl{to{filter:hue-rotate(360deg)}}
-.portal .inner{width:72px;height:100px;border-radius:36px/50px;background:#120a2e;border:4px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:#9fd8ff}
-.portal .inner svg{width:44px;height:44px}
-
 .cloudplat{position:absolute;width:340px;height:56px;background:#fff;border:4px solid #cfb3e8;border-radius:30px;box-shadow:0 10px 0 rgba(120,80,160,.18);animation:hoverY 3.6s ease-in-out infinite}
 .cloudplat::before,.cloudplat::after{content:"";position:absolute;top:-20px;width:86px;height:44px;background:#fff;border:4px solid #cfb3e8;border-radius:26px}
 .cloudplat::before{left:28px}.cloudplat::after{right:34px;top:-14px}
@@ -326,10 +321,16 @@ body{font-family:var(--body-font);color:var(--ink);background:#0b1030;overflow-x
 .cloudfloor::before,.cloudfloor::after{content:"";position:absolute;top:-22px;width:120px;height:48px;background:#fff;border:4px solid #cfb3e8;border-radius:26px}
 .cloudfloor::before{left:60px}.cloudfloor::after{right:80px;top:-16px}
 
-.flagpole{position:absolute;bottom:var(--ground-h);width:150px;height:360px}
-.flagpole .pole{position:absolute;bottom:0;left:20px;width:9px;height:340px;background:linear-gradient(90deg,#dfe6ef,#8a97a8);border:3px solid var(--ink);border-radius:4px}
-.flagpole .ball{position:absolute;top:0;left:9px;width:30px;height:30px;background:var(--gold);border:4px solid var(--ink);border-radius:50%}
-.flagpole .fl{position:absolute;top:38px;left:32px;width:0;height:0;border-top:26px solid transparent;border-bottom:26px solid transparent;border-left:82px solid #37c977;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.3))}
+.flagpole{position:absolute;bottom:var(--ground-h);width:150px;height:360px;z-index:3;overflow:visible}
+.flagpole .pole{position:absolute;bottom:0;left:20px;width:9px;height:340px;background:linear-gradient(90deg,#dfe6ef,#8a97a8);border:3px solid var(--ink);border-radius:4px;transform:scaleY(.035);transform-origin:50% 100%}
+.flagpole .ball{position:absolute;bottom:0;left:9px;width:30px;height:30px;background:var(--gold);border:4px solid var(--ink);border-radius:50%;opacity:0}
+.flagpole .fl{position:absolute;bottom:8px;left:32px;width:0;height:0;border-top:26px solid transparent;border-bottom:26px solid transparent;border-left:82px solid #37c977;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.3));transform-origin:0 50%;rotate:10deg}
+.flagpole.raised .pole{animation:raisePole .9s cubic-bezier(.2,.82,.25,1) forwards}
+.flagpole.raised .ball{animation:raiseFlagBall .9s cubic-bezier(.2,.82,.25,1) forwards}
+.flagpole.raised .fl{animation:raiseFinalFlag 1s cubic-bezier(.2,.82,.25,1) .08s forwards}
+@keyframes raisePole{0%{transform:scaleY(.035)}75%{transform:scaleY(1.04)}100%{transform:scaleY(1)}}
+@keyframes raiseFlagBall{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:1;transform:translateY(-330px)}}
+@keyframes raiseFinalFlag{0%{transform:translateY(0) rotate(10deg)}75%{transform:translateY(-276px) rotate(-3deg)}100%{transform:translateY(-276px) rotate(0)}}
 
 .trophyprop{position:absolute;bottom:var(--ground-h);width:96px;text-align:center;color:var(--gold)}
 .trophyprop svg{width:64px;height:64px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
@@ -467,10 +468,14 @@ body{background:#172142}
 .skill-plant.flower i em{position:absolute;width:46px;height:46px;border:3px solid var(--ink);border-radius:50%;background:radial-gradient(circle,#ffd24a 0 8px,var(--petal) 9px 22px);clip-path:polygon(50% 0,63% 22%,85% 8%,83% 34%,100% 50%,77% 61%,91% 86%,63% 78%,50% 100%,38% 78%,10% 89%,23% 60%,0 50%,20% 35%,12% 9%,38% 22%);filter:drop-shadow(0 3px 0 rgba(32,33,63,.15))}
 .skill-plant.flower i em:nth-of-type(1){left:18px;top:-27px}.skill-plant.flower i em:nth-of-type(2){left:-4px;top:26%;scale:.78}.skill-plant.flower i em:nth-of-type(3){right:-3px;top:43%;scale:.68}
 .skill-plant.creativity{--leaf:#db4c75}.skill-plant.analytical{--leaf:#ef6b61}.skill-plant.code{--leaf:#f29b38}.skill-plant.making{--leaf:#56b35a}
-.skill-plant b,.skill-plant span{position:absolute;left:0;right:0;opacity:0;transform:translateY(8px)}
-.skill-plant.grown b,.skill-plant.grown span{animation:plantLabel .45s ease-out calc(var(--delay,0s) + .72s) forwards}
-@keyframes plantLabel{to{opacity:1;transform:translateY(0)}}
-.skill-plant b{bottom:9px;font-family:var(--px-font);font-size:6.5px;line-height:1.45;color:#fff;text-shadow:2px 2px var(--ink)}.skill-plant span{bottom:-9px;font-family:var(--px-font);font-size:7px;color:#ffd24a;text-shadow:2px 2px var(--ink)}
+.skill-plant.analytical i em{top:-48px;width:88px;height:51px;border-radius:52% 48% 44% 56%}.skill-plant.analytical i em::before{left:-12px;top:2px;width:39px;height:39px}.skill-plant.analytical i em::after{right:-13px;top:9px;width:36px;height:36px}
+.skill-plant.code i em{top:-60px;width:72px;height:66px;border-radius:7px;clip-path:polygon(14% 0,86% 0,86% 14%,100% 14%,100% 86%,86% 86%,86% 100%,14% 100%,14% 86%,0 86%,0 14%,14% 14%)}.skill-plant.code i em::before,.skill-plant.code i em::after{display:none}
+.skill-plant.making i em{top:-69px;width:58px;height:72px;border-radius:48% 52% 25% 25%}.skill-plant.making i em::before{left:3px;top:-23px;width:44px;height:44px}.skill-plant.making i em::after{left:-11px;right:auto;top:39px;width:72px;height:31px;border-radius:50%}
+.skill-plant b,.skill-plant span{position:absolute;opacity:0}
+.skill-plant b{left:50%;right:auto;bottom:calc(119px + (var(--score) * 29px));width:max-content;max-width:112px;padding:4px 5px;font-family:var(--px-font);font-size:6.5px;line-height:1.45;color:var(--ink);background:#fffaf0;border:2px solid var(--ink);border-radius:5px;box-shadow:0 3px 0 rgba(32,33,63,.18);transform:translate(-50%,8px);z-index:6}
+.skill-plant span{left:0;right:0;bottom:-9px;font-family:var(--px-font);font-size:7px;color:#ffd24a;text-shadow:2px 2px var(--ink);transform:translateY(8px)}
+.skill-plant.grown b{animation:plantLabelTop .45s ease-out calc(var(--delay,0s) + .72s) forwards}.skill-plant.grown span{animation:plantLabel .45s ease-out calc(var(--delay,0s) + .72s) forwards}
+@keyframes plantLabelTop{to{opacity:1;transform:translate(-50%,0)}}@keyframes plantLabel{to{opacity:1;transform:translateY(0)}}
 
 /* the bank becomes a literal climb */
 .career-stairs{position:absolute;bottom:var(--ground-h);width:6300px;height:280px;display:flex;align-items:flex-end;opacity:.92;pointer-events:none;z-index:1;filter:drop-shadow(0 10px 0 rgba(32,33,63,.18))}
@@ -923,15 +928,13 @@ body{background:#172142}
       <div class="c-body"><b>2026–2030?</b><br><span class="dim">Research Affiliate · UPC. Back where this run began, with better questions.</span></div>
     </div>
 
-    <div class="portal" style="left:22760px"><div class="inner"><svg viewBox="0 0 24 24"><use href="#i-bridge"/></svg></div></div>
-
     <div class="card lesson" style="left:22960px;width:380px;bottom:calc(var(--ground-h) + 220px)">
       <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 5 UNLOCKED</span></div>
       <div class="c-body">Stay close to the problem — then remember it is only 10% of the solution. The other 90% is turning understanding into a product people choose to use.</div>
     </div>
 
     <!-- ============ FINISH ============ -->
-    <div class="flagpole" style="left:23720px"><div class="pole"></div><div class="ball"></div><div class="fl"></div></div>
+    <div class="flagpole" id="finalFlag" style="left:23720px"><div class="pole"></div><div class="ball"></div><div class="fl"></div></div>
     <div class="fw" style="left:23820px;bottom:430px"></div>
     <div class="fw f2" style="left:24340px;bottom:500px"></div>
     <div class="fw f3" style="left:24900px;bottom:440px"></div>
@@ -1123,7 +1126,7 @@ var zones = [
   {s:0,     name:"PRESS START",            top:"#55bee9", bot:"#a9e3f4", stars:0,   outfit:"o-base"},
   {s:1400,  name:"LEVEL 1 · BACKGROUND",  top:"#55bee9", bot:"#dff7ff", stars:0,   outfit:"o-builder"},
   {s:5200,  name:"LEVEL 2 · STARTUP LIFE",top:"#f29b38", bot:"#ffe5a8", stars:0,   outfit:"o-hacker"},
-  {s:8200,  name:"LEVEL 3 · THE CLIMB",   top:"#61a9e8", bot:"#d8efff", stars:0,   outfit:"o-banker"},
+  {s:8200,  name:"LEVEL 3 · THE CORPORATE",top:"#61a9e8",bot:"#d8efff",stars:0,   outfit:"o-banker"},
   {s:15800, name:"BONUS · SIDE QUESTS",   top:"#a99be8", bot:"#f7d8e8", stars:0,   outfit:"o-teacher"},
   {s:26200, name:"LEVEL 4 · THE MATERIAL",top:"#214f67", bot:"#47939b", stars:0.25,outfit:"o-pilot"},
   {s:31400, name:"QUEST COMPLETE",        top:"#172142", bot:"#4b397f", stars:1,   outfit:"o-champ"}
@@ -1192,6 +1195,7 @@ var progress = document.getElementById("progress");
 var powerBlock = document.querySelector(".power-block");
 var powerFlower = powerBlock.querySelector(".power-flower");
 var skillPlants = Array.prototype.slice.call(document.querySelectorAll(".skill-plant"));
+var finalFlag = document.getElementById("finalFlag");
 
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 
@@ -1336,6 +1340,7 @@ var ax = playerX, ab = 122, wasFly = false;
 var jumpStart = -9999, jumpDuration = 720, jumpY = 0, lastJumpY = 0, hintTimer = 0;
 var bonkStart = -9999, bonkDuration = 270, bonkFrom = 0;
 var flowerReleased = false, flowerReady = false, powerUnlocked = false, lastCoinPX = pathAt(cur).x, lastCoinPB = 0;
+var finalFlagRaised = false;
 var defaultHint = hint.innerHTML;
 
 function isJumping(now){ return now-jumpStart < jumpDuration || now-bonkStart < bonkDuration; }
@@ -1465,6 +1470,11 @@ function frame(now){
     if (p.x+104>=4720+sp*130+34) skillPlants[sp].classList.add("grown");
   }
 
+  if (!finalFlagRaised && p.x+52>=23738){
+    finalFlagRaised = true;
+    finalFlag.classList.add("raised");
+  }
+
   ax += ((flying ? vw*0.5-32 : playerX) - ax)*aK;
   ab += ((flying ? vh*0.42    : 122    ) - ab)*aK;
   player.style.left = ax+"px";
@@ -1550,6 +1560,7 @@ document.getElementById("again").addEventListener("click", function(){
   flowerReleased=false; flowerReady=false; powerUnlocked=false; bonkStart=-9999;
   player.classList.remove("powered-up"); powerBlock.classList.remove("hit","used"); powerFlower.classList.remove("collected");
   skillPlants.forEach(function(plant){ plant.classList.remove("grown"); });
+  finalFlagRaised=false; finalFlag.classList.remove("raised");
   window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
 });
 
