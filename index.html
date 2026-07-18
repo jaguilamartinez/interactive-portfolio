@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Juan Águila</title>
 <meta name="description" content="An interactive career journey by Juan Águila: lessons on building, leading and staying close to the work.">
 <style>
@@ -21,11 +21,11 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:auto}
-body{font-family:var(--body-font);color:var(--ink);background:#0b1030;overflow-x:hidden}
+body{font-family:var(--body-font);color:var(--ink);background:#0b1030;overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
 #scrollspace{width:1px}
 
 /* ---------- STAGE & LAYERS ---------- */
-#stage{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden}
+#stage{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;touch-action:pan-y}
 #sky{position:absolute;inset:0}
 #stars{position:absolute;inset:0;pointer-events:none;opacity:1}
 .star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:twinkle 2.6s ease-in-out infinite}
@@ -73,25 +73,29 @@ body{font-family:var(--body-font);color:var(--ink);background:#0b1030;overflow-x
 #restartTop .restart-icon{display:inline-flex;align-items:center;justify-content:center;margin-right:7px;font-family:Arial,sans-serif;font-size:24px;font-weight:900;line-height:.75}
 #hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:rgba(12,8,34,.82);border:3px solid #fff;border-radius:12px;color:#fff;font-family:var(--px-font);font-size:9px;line-height:1.9;padding:10px 14px;text-align:center;transition:opacity .5s;pointer-events:none}
 #hint .blink{animation:blink 1s steps(1) infinite}
+#jumpButton{display:none;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:70;width:76px;height:76px;appearance:none;border:3px solid #fff;border-radius:50%;background:#da2b63;color:#fff;font-family:var(--px-font);font-size:9px;line-height:1.25;box-shadow:0 7px 0 rgba(23,52,77,.35);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#jumpButton span{display:block;font-family:Arial,sans-serif;font-size:27px;font-weight:900;line-height:.8;margin-bottom:5px}
+#jumpButton:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(23,52,77,.35)}
+#jumpButton:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 @keyframes blink{50%{opacity:0}}
 
 /* ---------- PLAYER ---------- */
 #player{position:fixed;bottom:122px;left:0;z-index:50;width:64px;height:100px;pointer-events:none}
-.pwrap{width:100%;height:100%;transform:scaleX(var(--dir,1));transform-origin:center}
+.pwrap{width:100%;height:100%;transform:scale(var(--player-scale,1)) scaleX(var(--dir,1));transform-origin:center bottom}
 .p-shadow{position:absolute;bottom:-4px;left:6px;width:52px;height:10px;background:rgba(0,0,0,.28);border-radius:50%}
 .p-fig{position:absolute;inset:0}
-#player.running .p-fig{animation:bob .36s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-4px)}}
+#player.walking .p-fig{animation:walkBob .72s ease-in-out infinite}
+@keyframes walkBob{50%{transform:translateY(-2px)}}
 .leg{position:absolute;bottom:0;width:11px;height:30px;background:#2b3a67;border-radius:5px;transform-origin:top center}
 .leg::after{content:"";position:absolute;bottom:-2px;left:-3px;width:18px;height:9px;background:var(--ink);border-radius:4px}
 .leg.l{left:18px}.leg.r{left:34px}
-#player.running .leg.l{animation:run .36s ease-in-out infinite}
-#player.running .leg.r{animation:run .36s ease-in-out infinite;animation-delay:.18s}
-@keyframes run{0%,100%{transform:rotate(26deg)}50%{transform:rotate(-26deg)}}
+#player.walking .leg.l{animation:walkStep .72s ease-in-out infinite}
+#player.walking .leg.r{animation:walkStep .72s ease-in-out infinite;animation-delay:.36s}
+@keyframes walkStep{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
 .p-body{position:absolute;bottom:26px;left:14px;width:36px;height:36px;background:var(--shirt,#e11d48);border:3px solid var(--ink);border-radius:9px}
 .p-arm{position:absolute;bottom:34px;left:40px;width:9px;height:24px;background:var(--shirt,#e11d48);border:3px solid var(--ink);border-radius:6px;transform:rotate(-14deg)}
-#player.running .p-arm{animation:swing .36s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(18deg)}}
+#player.walking .p-arm{animation:walkSwing .72s ease-in-out infinite}
+@keyframes walkSwing{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(10deg)}}
 .p-head{position:absolute;bottom:58px;left:16px;width:32px;height:30px;background:#f6c89f;border:3px solid var(--ink);border-radius:9px}
 .hair{position:absolute;top:-2px;left:-2px;right:-2px;height:11px;background:#17130f;border-radius:8px 8px 0 0}
 .hair::before{content:"";position:absolute;top:9px;left:0;width:5px;height:9px;background:#17130f}
@@ -554,8 +558,8 @@ body{background:#172142}
 .role-pin{position:absolute;left:19px;top:15px;width:8px;height:8px;border-radius:50%;background:#ffd24a;border:2px solid var(--ink);z-index:3}.role-pin::after{content:"";position:absolute;left:25px;top:-2px;width:8px;height:8px;border-radius:50%;background:#ffd24a;border:2px solid var(--ink)}
 .p-arm{bottom:35px;width:17px;height:45px;background:#d93a42!important;border:3px solid var(--ink);border-radius:10px;z-index:-1}.p-arm.a{left:2px;rotate:10deg}.p-arm.b{left:75px;rotate:-10deg}
 .p-arm::after{content:"";position:absolute;left:-6px;bottom:-8px;width:23px;height:20px;background:#fffaf0;border:3px solid var(--ink);border-radius:48% 48% 44% 44%;box-shadow:inset 0 -4px #d9dbe6}
-#player.running .p-arm.a{animation:swing .36s ease-in-out infinite}#player.running .p-arm.b{animation:swingB .36s ease-in-out infinite}
-@keyframes swingB{0%,100%{transform:rotate(25deg)}50%{transform:rotate(-20deg)}}
+#player.walking .p-arm.a{animation:walkSwing .72s ease-in-out infinite}#player.walking .p-arm.b{animation:walkSwingB .72s ease-in-out infinite}
+@keyframes walkSwingB{0%,100%{transform:rotate(13deg)}50%{transform:rotate(-10deg)}}
 .p-head{left:20px;bottom:84px;width:56px;height:47px;background:#e0aa7d;border:3px solid var(--ink);border-radius:19px 19px 16px 16px;z-index:3}
 .ear{position:absolute;top:22px;width:12px;height:16px;background:#e0aa7d;border:3px solid var(--ink);border-radius:50%;z-index:-1}.ear.l{left:-9px}.ear.r{right:-9px}
 .hair{position:absolute;left:-2px;right:-2px;top:1px;height:15px;background:#151515;border:3px solid var(--ink);border-radius:48% 48% 18% 18%;rotate:0;overflow:hidden}.hair::before,.hair::after,.hair i{display:none}
@@ -571,15 +575,15 @@ body{background:#172142}
 .p-shadow{left:12px;width:80px;height:11px}
 .hero-svg{position:absolute;left:-2px;bottom:-2px;width:108px;height:144px;overflow:visible;filter:drop-shadow(0 3px 0 rgba(32,33,63,.12))}
 .hero-leg,.hero-arm{transform-box:fill-box;transform-origin:50% 15%}
-#player.running .hero-leg-l{animation:heroStride .36s ease-in-out infinite}
-#player.running .hero-leg-r{animation:heroStride .36s ease-in-out infinite reverse}
-#player.running .hero-arm-l{animation:heroArm .36s ease-in-out infinite reverse}
-#player.running .hero-arm-r{animation:heroArm .36s ease-in-out infinite}
-@keyframes heroStride{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
-@keyframes heroArm{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
-#player.climbing-stairs.running .hero-leg-l{animation:heroStairStep .42s ease-in-out infinite}
-#player.climbing-stairs.running .hero-leg-r{animation:heroStairStep .42s ease-in-out infinite reverse}
-@keyframes heroStairStep{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-9px) rotate(-12deg)}}
+#player.walking .hero-leg-l{animation:heroWalk .72s ease-in-out infinite}
+#player.walking .hero-leg-r{animation:heroWalk .72s ease-in-out infinite reverse}
+#player.walking .hero-arm-l{animation:heroWalkArm .72s ease-in-out infinite reverse}
+#player.walking .hero-arm-r{animation:heroWalkArm .72s ease-in-out infinite}
+@keyframes heroWalk{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+@keyframes heroWalkArm{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+#player.climbing-stairs.walking .hero-leg-l{animation:heroStairStep .72s ease-in-out infinite}
+#player.climbing-stairs.walking .hero-leg-r{animation:heroStairStep .72s ease-in-out infinite reverse}
+@keyframes heroStairStep{0%,100%{transform:translateY(0) rotate(6deg)}50%{transform:translateY(-7px) rotate(-9deg)}}
 #player.jumping .hero-leg-l{transform:translate(5px,-3px) rotate(18deg)}
 #player.jumping .hero-leg-r{transform:translate(-4px,-2px) rotate(-16deg)}
 #player.jumping .hero-arm-l{transform:translateY(-4px) rotate(-12deg)}
@@ -903,20 +907,61 @@ body{background:#17344d}
 }
 
 @media (max-width:760px){
+  :root{--ground-h:112px}
   .card{width:min(440px,84vw)!important}
   .lesson{width:min(410px,82vw)!important}
   .bossc,.banner{width:min(470px,86vw)!important}
   .chips{width:min(520px,86vw)!important}
   .levelsign{width:min(430px,84vw)!important}
-  #title{left:calc(7vw - var(--player-x,0px));top:17vh;width:86vw}
-  #title h1{font-size:52px;letter-spacing:-3px}
-  .opening-art{left:290px;transform:scale(.64);opacity:.9}
-  .hudchip{font-size:8px;padding:7px 9px}
+  #title{left:calc(7vw - var(--player-x,0px));top:18vh;width:86vw}
+  #title h1{font-size:clamp(30px,11vw,44px);line-height:1.3;letter-spacing:-2px}
+  #title .t-sub{font-size:clamp(9px,2.8vw,12px);line-height:1.8}
+  #title .t-start{margin-top:18px;font-size:10px}
+  .opening-art{left:clamp(240px,72vw,290px);transform:scale(.58);opacity:.78}
+  #hudrow{flex-wrap:wrap;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));gap:6px}
+  #hudleft{width:100%;gap:6px}
+  #right{margin-left:auto;gap:6px}
+  #lvl{flex:1;max-width:none;justify-content:flex-start;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hudchip{min-height:38px;font-size:7.5px;padding:6px 8px;border-width:2px;border-radius:11px;box-shadow:0 3px 0 rgba(23,52,77,.25)}
+  #restartTop{width:42px;padding:5px}
+  #restartTop .restart-icon{margin:0;font-size:21px}
+  #restartTop span:last-child{display:none}
   #year b{font-size:11px}
+  #xp b{font-size:11px}
+  #player{--player-scale:.86}
+  #hint{left:max(12px,env(safe-area-inset-left));right:104px;bottom:max(20px,env(safe-area-inset-bottom));transform:none;padding:8px 10px;font-size:7.5px;line-height:1.65}
   .levelsign .ls-name{font-size:19px}
-  .c-head{grid-template-columns:29px minmax(0,1fr);font-size:9.5px}.c-head .ic{width:29px;height:29px;padding:6px}
-  .card{padding:18px 19px 19px}
+  .levelsign .ls-sub{font-size:8px}
+  .c-head{grid-template-columns:29px minmax(0,1fr);font-size:9px}.c-head .ic{width:29px;height:29px;padding:6px}
+  .c-body{font-size:14px}
+  .card{padding:15px 16px 16px}
+  .score-grid{gap:6px}.score-grid span{padding:6px;font-size:10.5px}
+  .contact{gap:6px}.contact a{padding:8px 9px;font-size:8px}
   .statrow .sn{width:150px}
+}
+@media (hover:none), (pointer:coarse), (max-width:760px){
+  #jumpButton{display:block}
+}
+@media (max-height:560px){
+  :root{--ground-h:94px}
+  #title{top:17vh}
+  #player{--player-scale:.74}
+  .card{max-height:calc(100dvh - var(--ground-h) - 66px);overflow-y:auto;overscroll-behavior:contain;padding:11px 13px 12px;scrollbar-width:thin}
+  .c-body{font-size:12.5px;line-height:1.34}
+  .levelsign{bottom:calc(var(--ground-h) + 24px)}
+  #hint{display:none}
+  #jumpButton{width:64px;height:64px;font-size:8px}
+}
+@media (max-height:560px) and (min-width:520px){
+  #hudrow{flex-wrap:nowrap}
+  #hudleft{width:auto;flex:1;min-width:0}
+  #right{margin-left:auto}
+  #title{left:calc(44vw - var(--player-x,0px));top:20vh;width:52vw}
+  #title .t-kick{font-size:8px;margin-bottom:8px}
+  #title h1{font-size:clamp(26px,5vw,34px);line-height:1.25;letter-spacing:-1px}
+  #title .t-sub{font-size:7.5px;line-height:1.55;padding:6px 8px;border-width:3px}
+  #title .t-start{margin-top:10px;padding:8px 10px;border-width:3px;font-size:8px}
+  .opening-art{left:190px;transform:scale(.4);opacity:.3}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -1360,6 +1405,7 @@ body{background:#17344d}
   </div>
 
   <div id="hint">SCROLL · ARROW KEYS · SWIPE<br><span class="blink">SPACE TO JUMP · F FOR FULLSCREEN</span></div>
+  <button id="jumpButton" type="button" aria-label="Jump" aria-keyshortcuts="Space"><span aria-hidden="true">↑</span>JUMP</button>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1398,6 +1444,8 @@ body{background:#17344d}
 "use strict";
 
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var touchCapable = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+var mobileControls = touchCapable || innerWidth<=760;
 
 /* ---- path: the journey, in segments (h = walk, v = fly) ---- */
 var WX = 25200;                              // world width in px
@@ -1511,6 +1559,7 @@ var lvlEl = document.getElementById("lvl");
 var yearEl= document.getElementById("year").querySelector("b");
 var xpEl  = document.getElementById("xp").querySelector("b");
 var hint  = document.getElementById("hint");
+var jumpButton = document.getElementById("jumpButton");
 var space = document.getElementById("scrollspace");
 var progress = document.getElementById("progress");
 var powerBlock = document.querySelector(".power-block");
@@ -1653,10 +1702,17 @@ function spawnXp(x,b){
 }
 
 /* ---- layout ---- */
-var vw=innerWidth, vh=innerHeight, playerX=0, maxScroll=1;
+var vw=innerWidth, vh=innerHeight, playerX=0, maxScroll=1, groundBase=122;
+var defaultHint = "";
 function layout(){
   vw=innerWidth; vh=innerHeight;
-  playerX = clamp(vw*0.22, 110, 320);
+  mobileControls = touchCapable || vw<=760;
+  playerX = mobileControls ? clamp(vw*0.18,68,120) : clamp(vw*0.22,110,320);
+  groundBase = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ground-h")) - 8;
+  defaultHint = mobileControls
+    ? 'SWIPE TO MOVE<br><span class="blink">TAP JUMP TO LEAP</span>'
+    : 'SCROLL · ARROW KEYS<br><span class="blink">SPACE TO JUMP · F FOR FULLSCREEN</span>';
+  if (!hint.classList.contains("show")) hint.innerHTML = defaultHint;
   stage.style.setProperty("--player-x",playerX+"px");
   maxScroll = Math.max(1, S - vw + playerX);
   space.style.height = (maxScroll + vh) + "px";
@@ -1667,12 +1723,11 @@ addEventListener("resize", layout);
 /* ---- main loop ---- */
 var cur = window.scrollY, prev = cur, xp = 0, lastLead=-1;
 var lerpK = reduced?1:0.14, aK = reduced?1:0.1;
-var ax = playerX, ab = 122, wasFly = false;
+var ax = playerX, ab = groundBase, wasFly = false;
 var jumpStart = -9999, jumpDuration = 720, jumpY = 0, lastJumpY = 0, hintTimer = 0;
 var bonkStart = -9999, bonkDuration = 270, bonkFrom = 0;
 var flowerReleased = false, flowerReady = false, powerUnlocked = false, lastCoinPX = pathAt(cur).x, lastCoinPB = 0;
 var finalFlagRaised = false;
-var defaultHint = hint.innerHTML;
 
 function isJumping(now){ return now-jumpStart < jumpDuration || now-bonkStart < bonkDuration; }
 function startJump(now){
@@ -1723,7 +1778,7 @@ function stompMonster(monster,now){
 function obstacleFeedback(ob){
   ob.el.classList.add("blocked");
   clearTimeout(hintTimer);
-  hint.innerHTML = "BARRIER AHEAD<br><span>PRESS SPACE TO JUMP</span>";
+  hint.innerHTML = "BARRIER AHEAD<br><span>"+(mobileControls ? "TAP JUMP TO LEAP" : "PRESS SPACE TO JUMP")+"</span>";
   hint.classList.add("show");
   hint.style.opacity = 1;
   hintTimer = setTimeout(function(){
@@ -1807,7 +1862,7 @@ function frame(now){
   }
 
   ax += ((flying ? vw*0.5-32 : playerX) - ax)*aK;
-  ab += ((flying ? vh*0.42    : 122    ) - ab)*aK;
+  ab += ((flying ? vh*0.42    : groundBase) - ab)*aK;
   player.style.left = ax+"px";
   player.style.bottom = ab+"px";
   player.style.transform = jumping ? "translateY("+(-jumpY)+"px)" : "";
@@ -1834,7 +1889,7 @@ function frame(now){
 
   var vel = cur - prev; prev = cur;
   var moving = Math.abs(vel) > 0.4;
-  player.classList.toggle("running", moving && !flying && !reduced);
+  player.classList.toggle("walking", moving && !flying && !jumping && !reduced);
   if (moving && !flying){ player.style.setProperty("--dir", vel<0 ? "-1" : "1"); }
 
   for (var c=0;c<coinObjs.length;c++){
@@ -1844,7 +1899,7 @@ function frame(now){
     var sweepLeft = Math.min(heroCenterBefore,heroCenterNow)-62, sweepRight = Math.max(heroCenterBefore,heroCenterNow)+62;
     var touched = false;
     if (flying){
-      var pB = p.y + (ab - 122), flyLow = Math.min(lastCoinPB,pB)-55, flyHigh = Math.max(lastCoinPB,pB)+175;
+      var pB = p.y + (ab - groundBase), flyLow = Math.min(lastCoinPB,pB)-55, flyHigh = Math.max(lastCoinPB,pB)+175;
       touched = coinCenterX>=sweepLeft-30 && coinCenterX<=sweepRight+30 && co.b+40>=flyLow && co.b<=flyHigh;
     } else {
       var heroBottom = p.y+jumpY-10, heroTop = p.y+jumpY+154;
@@ -1858,7 +1913,7 @@ function frame(now){
     }
   }
   lastCoinPX = p.x;
-  lastCoinPB = flying ? p.y + (ab - 122) : p.y+jumpY;
+  lastCoinPB = flying ? p.y + (ab - groundBase) : p.y+jumpY;
   lastJumpY = jumpY;
 
   if (cur>80 && !hint.classList.contains("show")) hint.style.opacity=0;
@@ -1883,6 +1938,13 @@ addEventListener("keydown", function(e){
     else if (document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen(); }
   }
 }, {passive:false});
+
+function pressJumpButton(e){
+  e.preventDefault();
+  startJump(performance.now());
+}
+jumpButton.addEventListener("pointerdown",pressJumpButton,{passive:false});
+jumpButton.addEventListener("click",pressJumpButton);
 
 function restartRun(){
   xp=0; xpEl.textContent=0;
