@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Juan Águila</title>
-<meta name="description" content="Juan Águila · Leadership Acceleration Program">
+<meta name="description" content="An interactive career journey by Juan Águila: lessons on building, leading and staying close to the work.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:ital,wght@0,500;0,700;0,800;0,900&display=swap');
 
@@ -660,6 +660,7 @@ body{background:#17344d}
 #title .t-kick{display:inline-block;margin-bottom:20px;padding:7px 11px;border-radius:20px;background:rgba(23,52,77,.16);color:#fff;font-family:var(--body-font);font-size:12px;font-weight:900;letter-spacing:1.5px}
 #title h1{font-family:var(--body-font);font-size:clamp(58px,6.2vw,88px);font-weight:900;line-height:.9;letter-spacing:-5px;text-shadow:none}
 #title .t-sub{margin-top:22px;max-width:480px;background:#da2b63;border:0;border-radius:7px;padding:11px 15px;box-shadow:8px 8px 0 rgba(23,52,77,.18);font-size:10px;line-height:1.8}
+#title .t-intro{max-width:470px;margin-top:17px;color:#fff;font-size:15.5px;font-weight:800;line-height:1.46;text-shadow:0 2px rgba(23,52,77,.10)}
 #title .t-start{margin-top:26px;background:transparent;color:#fff;border:3px solid #fff;border-radius:6px;box-shadow:none;padding:12px 16px;transition:.2s ease}
 #title .t-start::first-letter{color:var(--gold)}
 .opening-art{position:absolute;left:330px;bottom:var(--ground-h);width:850px;height:600px;z-index:1;pointer-events:none}
@@ -799,6 +800,10 @@ body{background:#17344d}
 #again{margin-top:14px;background:#2fb84c;color:#fff;border:0;border-radius:13px;padding:11px 14px;box-shadow:4px 5px 0 rgba(23,52,77,.22);font-family:var(--body-font);font-size:11px;font-weight:900;letter-spacing:.55px}
 .postsign .pt{background:#fff8e9;border:3px solid var(--ink);border-radius:15px 15px 15px 5px;box-shadow:6px 7px 0 rgba(23,52,77,.16);font-family:var(--body-font);font-size:9px;font-weight:900;letter-spacing:.5px}
 .player-card .c-body{line-height:1.62}
+.career-quote{margin:14px 0 0;padding:10px 12px 11px;border-left:4px solid var(--accent-a);border-radius:0 12px 12px 0;background:rgba(23,52,77,.055);color:var(--ink);font-size:13px;font-weight:900;line-height:1.38;font-style:normal}
+.career-quote span{display:block;margin-bottom:5px;color:var(--accent-a);font-family:var(--px-font);font-size:6.5px;line-height:1.4;letter-spacing:.7px}
+.lesson .career-quote,.bossc .career-quote{background:rgba(255,255,255,.12);border-left-color:#ffd23f;color:#fff}.lesson .career-quote span,.bossc .career-quote span{color:#ffd23f}
+.advice-intro{margin-bottom:11px;font-size:15px;font-weight:900}.advice-list{display:grid;gap:7px}.advice-list span{position:relative;display:block;padding-left:20px}.advice-list span::before{content:"→";position:absolute;left:0;top:0;color:#da2b63;font-weight:900}.player-card .career-quote{margin-top:15px;background:#fff0c5;border-left-color:#da2b63}.player-card .career-quote span{color:#da2b63}
 
 @media (max-width:900px){
   .opening-art{left:350px;transform:scale(.82);transform-origin:0 100%}
@@ -855,6 +860,7 @@ body{background:#17344d}
       <div class="t-kick">PLAYER 1 · INSERT COIN</div>
       <h1>JUAN ÁGUILA</h1>
       <div class="t-sub">LEADERSHIP ACCELERATION PROGRAM</div>
+      <p class="t-intro">A career rarely feels like a plan while you are living it. This is mine: the work, the pivots and the lessons I wish I had heard earlier.</p>
       <div class="t-start">&#9654; SCROLL TO START</div>
     </div>
 
@@ -899,12 +905,14 @@ body{background:#17344d}
 
     <div class="card story-card background-card" style="left:3650px">
       <div class="c-head"><svg class="ic"><use href="#i-hammer"/></svg><span>FIRST JOBS · ON SITE</span></div>
-      <div class="c-body">My first jobs were on construction sites while I was still studying. Plans met weather, budgets and people who knew the job better than I did. It was the fastest way to learn that useful work has consequences.</div>
+      <div class="c-body">I took my first jobs on construction sites while I was still studying. The weather ignored the plan, budgets were real, and experienced crews could spot nonsense immediately. I learned early that useful work has to survive contact with reality.
+        <blockquote class="career-quote"><span>FIELD NOTE</span>“Reality is a better teacher than certainty.”</blockquote>
+      </div>
     </div>
 
     <div class="card lesson" style="left:4270px">
-      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 1 UNLOCKED</span></div>
-      <div class="c-body">You are not your degree.</div>
+      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 1 · IDENTITY</span></div>
+      <div class="c-body">You are not your degree.<br><span class="lesson-note">It gives you a starting point, not a boundary. Keep the discipline it taught you; stay open to becoming something it never named.</span></div>
     </div>
 
     <div class="skill-garden" style="left:4720px">
@@ -924,25 +932,27 @@ body{background:#17344d}
     <div class="cloudplat degree-cloud" style="left:5820px;bottom:calc(var(--ground-h) + 220px)"></div>
     <div class="card mini nopole side-degree degree-card startup-card" style="left:5845px;bottom:calc(var(--ground-h) + 274px)">
       <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>MSc · COMPUTATIONAL ENGINEERING</span></div>
-      <div class="c-body"><b>2012–2014</b><br><span class="dim">Software became my new engineering material.</span></div>
+      <div class="c-body"><b>2012–2014</b><br><span class="dim">Software became another material I could build with.</span></div>
     </div>
 
     <div class="conveyor" style="left:6440px"><div class="belt"></div><div class="bx" style="left:16px">&#9632;</div><div class="bx b2">&#9650;</div><div class="bx b3">&#9679;</div></div>
 
     <div class="card story-card startup-card" style="left:6480px">
       <div class="c-head"><svg class="ic"><use href="#i-cart"/></svg><span>STARTUP QUEST · MEQUEDOUNO.COM</span></div>
-      <div class="c-body">I joined a small e-commerce team and worked on the data platform, demand forecasts and logistics. There was nowhere for a fuzzy idea to hide: we built it, put it in front of users and saw what happened.</div>
+      <div class="c-body">I joined a small e-commerce team and worked wherever the problem was: the data platform, demand forecasts, logistics. With a small team, there was nowhere for a fuzzy idea to hide. We shipped, watched what happened and changed it.
+        <blockquote class="career-quote"><span>FIELD NOTE</span>“If people cannot use it, it is still only an idea.”</blockquote>
+      </div>
     </div>
 
     <div class="qblock power-block" style="left:7180px;bottom:calc(var(--ground-h) + 170px)"><span>?</span><div class="power-flower" aria-hidden="true"><i></i></div></div>
     <div class="card mini nopole powerup-card startup-card" style="left:7070px;bottom:calc(var(--ground-h) + 310px)">
       <div class="c-head"><svg class="ic"><use href="#i-code"/></svg><span>POWER-UP FOUND</span></div>
-      <div class="c-body"><b>CODING +10</b> — the ability to turn an idea into something people can actually use.</div>
+      <div class="c-body"><b>CODING +10</b> — a new kind of independence: I could take an idea far enough for people to react to something real.</div>
     </div>
 
     <div class="card lesson" style="left:7740px">
-      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>RETRO · LESSON 2</span></div>
-      <div class="c-body">The corporate world is full of people who can describe the next five years with perfect clarity, yet struggle to say what must happen tomorrow. Software is the material of digital products. Stay close to it; the details keep strategy honest.</div>
+      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 2 · PROXIMITY</span></div>
+      <div class="c-body">Five-year stories are easy. Tomorrow’s release is harder. Software is the material of digital products; staying close to it is how strategy survives contact with reality.<br><span class="lesson-note">You do not need to write every line, but you should understand what makes the product work.</span></div>
     </div>
 
     <!-- ============ LEVEL 3 · THE CORPORATE CLIMB ============ -->
@@ -977,7 +987,9 @@ body{background:#17344d}
 
     <div class="card story-card corporate-card" style="left:11540px;bottom:calc(var(--ground-h) + 176px)">
       <div class="c-head"><svg class="ic"><use href="#i-users"/></svg><span>FIRST TEAM BUILT</span></div>
-      <div class="c-body">I hired my first digital analytics team and learned the work is not to have every answer. It is to make the problem clear, raise the standard and create room for good people to do their best work.</div>
+      <div class="c-body">I hired my first digital analytics team and discovered that leadership was not having every answer. It was making the problem clear, raising the standard and creating room for good people to do work they were proud of.
+        <blockquote class="career-quote"><span>FIELD NOTE</span>“Leadership is not being needed for every answer.”</blockquote>
+      </div>
     </div>
 
     <div class="checkflag" style="left:12280px;bottom:calc(var(--ground-h) + 186px)"><div class="cf-pole"></div><div class="cf-flag"></div>
@@ -998,7 +1010,7 @@ body{background:#17344d}
     <div class="cloudplat degree-cloud mba-cloud" style="left:13270px;bottom:calc(var(--ground-h) + 472px)"></div>
     <div class="card mini nopole side-degree degree-card corporate-card" style="left:13295px;bottom:calc(var(--ground-h) + 528px)">
       <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>MBA · EXECUTIVE MANAGEMENT</span></div>
-      <div class="c-body"><b>2019–2021</b><br><span class="dim">A wider lens on the business behind the models.</span></div>
+      <div class="c-body"><b>2019–2021</b><br><span class="dim">A wider lens on the business around the models.</span></div>
     </div>
 
     <div class="castle" style="left:13780px;bottom:calc(var(--ground-h) + 222px)">
@@ -1010,18 +1022,18 @@ body{background:#17344d}
     </div>
     <div class="card bossc boss-card nopole" style="left:13820px;bottom:calc(var(--ground-h) + 572px)">
       <div class="c-head"><svg class="ic"><use href="#i-flag"/></svg><span>BOSS FIGHT · 2021 · THE MERGER</span></div>
-      <div class="c-body"><b>Bankia</b> — Europe’s largest banking integration. We combined the commercial ML systems of two banks: <b>90 new models · 450+ features · ≈€4M uplift</b>.</div>
+      <div class="c-body">During the <b>Bankia integration</b>—one of Europe’s largest banking integrations—we combined the commercial ML systems of two banks without stopping the business. The hard part was aligning two systems, two histories and hundreds of decisions: <b>90 new models · 450+ features · ≈€4M uplift</b>.</div>
     </div>
 
     <div class="chest" style="left:14760px;bottom:calc(var(--ground-h) + 258px)"><div class="glow"></div><div class="lid"></div><div class="box"></div><div class="lock"></div></div>
     <div class="card mini nopole reward-card corporate-card" style="left:14680px;bottom:calc(var(--ground-h) + 358px)">
       <div class="c-head"><svg class="ic"><use href="#i-cloud"/></svg><span>TREASURE FOUND</span></div>
-      <div class="c-body">Migration to <b>Google Cloud / Vertex AI</b>; XGBoost &#8594; TabNet. <b>&gt;1M&#8364;</b> return.</div>
+      <div class="c-body">Moved the commercial ML platform to <b>Google Cloud / Vertex AI</b> and replaced XGBoost with TabNet where it made sense. <b>&gt;€1M return</b>—and a platform the team could keep improving.</div>
     </div>
 
     <div class="card lesson" style="left:15300px;bottom:calc(var(--ground-h) + 192px)">
-      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 3 UNLOCKED</span></div>
-      <div class="c-body">Scale = People × Platforms.<br><span class="lesson-note">People create judgment. Platforms make good judgment repeatable.</span></div>
+      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 3 · SCALE</span></div>
+      <div class="c-body">Scale = People × Platforms.<br><span class="lesson-note">People create judgment. Platforms make good judgment repeatable. Build systems that make good work easier—not people easier to control.</span></div>
     </div>
 
     <!-- ============ BONUS · SIDE QUESTS (VERTICAL CLIMB) ============ -->
@@ -1038,25 +1050,27 @@ body{background:#17344d}
     <div class="cloudplat" style="left:16360px;bottom:calc(var(--ground-h) + 700px)"></div>
     <div class="card nopole sidequest-card teaching-card" style="left:16390px;width:400px;bottom:calc(var(--ground-h) + 760px)">
       <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>BUILDING CLASSROOMS · 2019–2022</span></div>
-      <div class="c-body">At <b>Nuclio Digital School</b>, I built the Data Science bootcamps in Barcelona, Madrid and online: curriculum, faculty and the awkward first cohort where every decision was still ours to make. Teaching forced my thinking to become clearer.</div>
+      <div class="c-body">At <b>Nuclio Digital School</b>, I helped build the Data Science bootcamps in Barcelona, Madrid and online: curriculum, faculty and the first cohorts. Teaching forced me to make my thinking clear—and exposed every shortcut I had been taking.</div>
     </div>
 
     <div class="cloudplat" style="left:16400px;bottom:calc(var(--ground-h) + 1630px)"></div>
     <div class="card nopole sidequest-card teaching-card" style="left:16420px;width:380px;bottom:calc(var(--ground-h) + 1690px)">
       <div class="c-head"><svg class="ic"><use href="#i-chalk"/></svg><span>TEACHING · LA SALLE &amp; ISDI</span></div>
-      <div class="c-body">Teaching keeps me close to first principles. If I cannot make an idea clear enough to teach, I probably do not understand it well enough to lead with it.</div>
+      <div class="c-body">At <b>La Salle and ISDI</b>, I kept teaching alongside the day job. A classroom is a useful test: if I cannot explain an idea plainly, I do not understand it well enough to lead with it.
+        <blockquote class="career-quote"><span>FIELD NOTE</span>“Teaching is a stress test for understanding.”</blockquote>
+      </div>
     </div>
 
     <div class="cloudplat" style="left:16480px;bottom:calc(var(--ground-h) + 2090px)"></div>
     <div class="card nopole sidequest-card certification-card" style="left:16500px;width:390px;bottom:calc(var(--ground-h) + 2150px)">
       <div class="c-head"><svg class="ic"><use href="#i-cloud"/></svg><span>GOOGLE CLOUD · PROFESSIONAL</span></div>
-      <div class="c-body"><b>Professional Machine Learning Engineer</b> and <b>Professional Cloud Architect</b>. Two certifications earned to test my hands-on understanding against the systems teams actually run.</div>
+      <div class="c-body"><b>Professional Machine Learning Engineer</b> and <b>Professional Cloud Architect</b>. Not for the badges: I wanted to test my hands-on understanding against the systems teams actually run.</div>
     </div>
 
     <div class="cloudplat" style="left:16380px;bottom:calc(var(--ground-h) + 2560px)"></div>
     <div class="card nopole sidequest-card program-card" style="left:16400px;width:390px;bottom:calc(var(--ground-h) + 2620px)">
       <div class="c-head"><svg class="ic"><use href="#i-book"/></svg><span>ESADE · TWO NEW PERSPECTIVES</span></div>
-      <div class="c-body"><b>Leadership Acceleration Program</b> and <b>General Management Program</b>. I keep studying because every bigger role changes the questions — and because curiosity is easier to protect when it has somewhere to go.</div>
+      <div class="c-body"><b>Leadership Acceleration Program</b> and <b>General Management Program</b>. They gave me protected space to think beyond the next delivery. Every bigger role changes the questions; curiosity needs somewhere to go.</div>
     </div>
 
     <!-- the summit: camY 3800, walkable cloud floor 16330 → 18290 -->
@@ -1064,8 +1078,8 @@ body{background:#17344d}
     <div class="sunball" style="left:17560px;bottom:calc(var(--ground-h) + 4420px)"></div>
 
     <div class="card lesson" style="left:16960px;bottom:calc(var(--ground-h) + 3826px)">
-      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 4 UNLOCKED</span></div>
-      <div class="c-body">Stay close enough to the material to manage the work. Give good people room to manage themselves.</div>
+      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 4 · CRAFT</span></div>
+      <div class="c-body">Stay close enough to the material to manage the work. Give good people room to manage themselves.<br><span class="lesson-note">Know the work well enough to remove friction—not to take ownership away.</span></div>
     </div>
 
     <!-- ============ LEVEL 4 · BACK TO THE MATERIAL ============ -->
@@ -1084,7 +1098,7 @@ body{background:#17344d}
 
     <div class="card story-card product-card material-card" style="left:19620px">
       <div class="c-head"><svg class="ic"><use href="#i-press"/></svg><span>HEAD OF AI · HP INDUSTRIAL</span></div>
-      <div class="c-body">I went back to a small team and a physical product. We built the AI capability from zero — product, engineering and operations in one room — and worked directly with the people who run industrial presses every day.</div>
+      <div class="c-body">I chose to go back to a small team and a physical product. We built the AI capability from zero, with product, engineering and operations in the same room, working directly with the people who run industrial presses every day.</div>
     </div>
 
     <div class="robot" style="left:20200px"><div class="ant"></div><div class="rh"><div class="re l"></div><div class="re r"></div></div><div class="rb"></div><div class="rl a"></div><div class="rl b"></div></div>
@@ -1096,7 +1110,9 @@ body{background:#17344d}
 
     <div class="card story-card product-card material-card" style="left:20530px;bottom:calc(var(--ground-h) + 150px)">
       <div class="c-head"><svg class="ic"><use href="#i-robot"/></svg><span>SHIPPED · HP NIO · MAY 2025</span></div>
-      <div class="c-body">We built Nio so press operators could ask a plain-language question and get an answer grounded in what their machine was doing right now. Six months from a blank page to the Dscoop stage — with diagnostics that went from minutes to seconds.</div>
+      <div class="c-body">We built Nio so a press operator could ask a plain-language question and get an answer grounded in what the machine was doing right now. From a blank page to the Dscoop stage in six months. Diagnostics that took minutes now took seconds.
+        <blockquote class="career-quote"><span>FIELD NOTE</span>“A product is where the strategy becomes accountable.”</blockquote>
+      </div>
     </div>
 
     <div class="chips" style="left:21100px">
@@ -1105,18 +1121,18 @@ body{background:#17344d}
 
     <div class="card role-card material-card" style="left:21680px">
       <div class="c-head"><svg class="ic"><use href="#i-users"/></svg><span>HEAD OF AI PRODUCTS &amp; UX · 2026–NOW</span></div>
-      <div class="c-body">Designing the user experiences AI makes possible — not adding intelligence to yesterday’s interfaces, but rethinking how people and machines will work together.</div>
+      <div class="c-body">Now I lead AI Products &amp; UX. The work is not to add intelligence to yesterday’s interfaces. It is to design new ways for people and machines to think, decide and create together—then make those experiences useful enough to earn trust.</div>
     </div>
 
     <div class="cloudplat degree-cloud phd-cloud" style="left:22210px;bottom:calc(var(--ground-h) + 250px)"></div>
     <div class="card mini nopole side-degree degree-card material-card" style="left:22235px;bottom:calc(var(--ground-h) + 306px)">
       <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>PhD · COMPUTATIONAL ENGINEERING</span></div>
-      <div class="c-body"><b>2026–2030?</b><br><span class="dim">Research Affiliate · UPC. Back where this run began, with better questions.</span></div>
+      <div class="c-body"><b>2026–2030?</b><br><span class="dim">Research Affiliate · UPC. Back where this run began—now with better questions.</span></div>
     </div>
 
     <div class="card lesson" style="left:22960px;width:380px;bottom:calc(var(--ground-h) + 220px)">
-      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 5 UNLOCKED</span></div>
-      <div class="c-body">Stay close to the problem — then remember it is only 10% of the solution. The other 90% is turning understanding into a product people choose to use.</div>
+      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 5 · PRODUCT</span></div>
+      <div class="c-body">Stay close to the problem, but do not fall in love with diagnosing it. Understanding is the first 10%. The other 90% is product, change and getting people to choose it.<br><span class="lesson-note">Do not confuse a well-framed problem with a finished product.</span></div>
     </div>
 
     <!-- ============ FINISH ============ -->
@@ -1133,14 +1149,22 @@ body{background:#17344d}
     <div class="card nopole final-score final-card" style="left:23920px;width:530px;bottom:calc(var(--ground-h) + 120px)">
       <div class="c-head"><svg class="ic"><use href="#i-star"/></svg><span>FINAL SCORE</span></div>
       <div class="score-grid">
-        <span><b>4</b> industries</span><span><b>100s</b> of ML models trained</span><span><b>≈100</b> different teammates led</span>
-        <span><b>100s</b> of students</span><span><b>10+</b> products shipped end to end</span><span><b>1</b> career still in progress</span>
+        <span><b>4</b> industries</span><span><b>100s</b> of ML models brought to production</span><span><b>≈100</b> people across my teams</span>
+        <span><b>100s</b> of students taught</span><span><b>10+</b> products shipped end to end</span><span><b>1</b> career still being built</span>
       </div>
     </div>
 
     <div class="card player-card final-card" style="left:24540px;width:540px;bottom:calc(var(--ground-h) + 120px)">
       <div class="c-head"><svg class="ic"><use href="#i-users"/></svg><span>PLAYER 2 — YOUR RUN</span></div>
-      <div class="c-body">Careers are played one level at a time.<br>&#9654; Stay close to the material and the people doing the work.<br>&#9654; Pick boss fights that teach you something.<br>&#9654; Protect a life outside work; balance is part of the system, not a reward at the end.<br>&#9654; Leave every level with something real in the world.
+      <div class="c-body"><div class="advice-intro">A career makes more sense looking backward than moving forward. You only have to play the level in front of you.</div>
+        <div class="advice-list">
+          <span>Stay close to the material and the people doing the work.</span>
+          <span>Learn to build before you learn to sound certain.</span>
+          <span>Pick boss fights that teach you something.</span>
+          <span>Protect a life outside work; balance is part of the system.</span>
+          <span>Leave every level with something real in the world.</span>
+        </div>
+        <blockquote class="career-quote"><span>ONE LAST FIELD NOTE</span>“Build a career that still feels like yours when the title is removed.”</blockquote>
         <div class="contact">
           <a href="mailto:j.aguila.martinez@gmail.com"><svg class="ic" style="width:14px;height:14px"><use href="#i-mail"/></svg>EMAIL</a>
           <a href="https://www.linkedin.com/in/juan-aguila-martinez/" target="_blank" rel="noopener"><svg class="ic" style="width:14px;height:14px"><use href="#i-in"/></svg>LINKEDIN</a>
