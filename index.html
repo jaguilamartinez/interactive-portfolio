@@ -736,6 +736,70 @@ body{background:#17344d}
 .loader-rig span{width:3px;background:#17344d}.loader-rig i{border:3px solid #17344d}.loader-title{font-family:var(--body-font);font-weight:900;letter-spacing:-3px;text-shadow:none}.loader-track{height:13px;border:2px solid #fff;background:rgba(23,52,77,.2)}
 .hero-svg{filter:drop-shadow(0 5px 0 rgba(23,52,77,.13))}.hero-svg [stroke="#20213f"]{stroke:#17344d}
 
+/* ---------- ILLUSTRATED PANEL SYSTEM ---------- */
+/* Every information surface now shares one geometry, hierarchy and shadow. */
+.card{
+  --panel:#fff8e9;--accent-a:#11b9df;--accent-b:#91cf3c;--card-shadow:rgba(23,52,77,.18);
+  background:var(--panel);border:3px solid var(--ink);border-radius:24px 24px 24px 9px;
+  padding:20px 22px 21px;box-shadow:10px 11px 0 var(--card-shadow);color:var(--ink)
+}
+.card::before{left:22px;right:22px;top:-6px;width:auto;height:9px;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));border:0;border-radius:9px}
+.card::after{left:40px;width:11px;height:31px;background:var(--pole);border:2px solid var(--ink);border-top:0;border-radius:0 0 5px 5px}
+.c-head{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:11px;margin:0 0 12px;font-family:var(--body-font);font-size:10.5px;font-weight:900;line-height:1.28;letter-spacing:.85px;color:var(--ink)}
+.c-head .ic{width:32px;height:32px;padding:7px;border-radius:11px;background:#e4f7f5;color:var(--accent-a)}
+.c-head span{display:block}
+.c-body{font-size:15px;font-weight:700;line-height:1.48;color:var(--ink)}
+.c-body b{font-weight:900}.c-body .dim{opacity:.68}
+.mini{padding:18px 19px 19px}.mini .c-head{grid-template-columns:29px minmax(0,1fr);gap:9px;font-size:9.5px}.mini .c-head .ic{width:29px;height:29px;padding:6px}.mini .c-body{font-size:13.5px;line-height:1.44}
+
+/* Biome variants keep each chapter recognizable without changing the component. */
+.background-card{--accent-a:#11b9df;--accent-b:#91cf3c;--panel:#f3fbef}
+.startup-card{--accent-a:#ff921f;--accent-b:#f06776;--panel:#fff6dc}.startup-card .c-head .ic{background:#ffe4bd}
+.corporate-card{--accent-a:#54aee1;--accent-b:#ffd23f;--panel:#f4f8ff}.corporate-card .c-head .ic{background:#deeffc}
+.sidequest-card{--accent-a:#7964c9;--accent-b:#da2b63;--panel:#fff7ec}.sidequest-card .c-head .ic{background:#eee8ff}
+.certification-card{--accent-a:#11b9df;--accent-b:#7964c9}.certification-card .c-head .ic{background:#def7fb}
+.program-card{--accent-a:#da2b63;--accent-b:#ff921f}.program-card .c-head .ic{background:#ffe3ec}
+.material-card{--accent-a:#2fb89e;--accent-b:#ffd23f;--panel:#f1fbf6}.material-card .c-head .ic{background:#daf4e9}
+.final-card{--accent-a:#ffd23f;--accent-b:#da2b63;--panel:#fff8e9;--card-shadow:rgba(39,34,91,.22)}
+.credential-card .credential-year{font-family:var(--body-font);font-size:29px;font-weight:900;letter-spacing:-1px;color:#7964c9;padding:2px 0 0}
+
+/* Purposeful variants use the same anatomy. */
+.card.side-degree,.degree-card{--panel:#fff4d5;--accent-a:#7964c9;--accent-b:#da2b63;border-color:var(--ink);box-shadow:10px 11px 0 rgba(121,100,201,.20)}
+.degree-card .c-head .ic{background:#ebe5ff;color:#6851b5}
+.powerup-card{--panel:#fff0b5;--accent-a:#ffd23f;--accent-b:#ff921f;box-shadow:9px 10px 0 rgba(255,146,31,.23)}
+.powerup-card .c-head .ic{background:#fff9d7;color:#d7770a}.powerup-card .c-body b{color:#bd5508}
+.reward-card{--panel:#fff0b9;--accent-a:#ffd23f;--accent-b:#2fb84c;box-shadow:9px 10px 0 rgba(164,111,15,.22)}
+.reward-card .c-head .ic{background:#fff9d8;color:#b56e08}
+.role-card{--panel:#e9faeb;--accent-a:#2fb84c;--accent-b:#11b9df;background:var(--panel);box-shadow:10px 11px 0 rgba(47,184,76,.18)}
+.metric-card{--panel:#f4f8ff;--accent-a:#54aee1;--accent-b:#ffd23f}
+
+/* Lessons no longer switch to a different visual grammar. */
+.lesson{--accent-a:#ffd23f;--accent-b:#ff921f;background:linear-gradient(135deg,#f06776,#da2b63);border-color:var(--ink);border-radius:24px 24px 24px 9px;box-shadow:10px 11px 0 rgba(23,52,77,.24);padding:20px 22px 21px}
+.lesson::before{left:22px;right:22px;top:-6px;width:auto;height:9px;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));border:0;border-radius:9px}
+.lesson .c-head{margin:0 0 12px;color:#fff}.lesson .c-head .ic{background:#ffd23f;color:#17344d}.lesson .c-body{margin:0;color:#fff;font-size:16px;line-height:1.48}.lesson-note{display:block;margin-top:10px;padding-top:10px;border-top:2px solid rgba(255,255,255,.34);color:#fff4dd;font-size:13.5px}
+.bossc{--accent-a:#ffd23f;--accent-b:#f06776;background:linear-gradient(145deg,#6851b5,#54378f);border-color:var(--ink);border-radius:24px 24px 24px 9px;box-shadow:10px 11px 0 rgba(23,52,77,.28)}
+.bossc::before{left:22px;right:22px;top:-6px;width:auto;height:9px;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));border:0;border-radius:9px}.bossc .c-head{color:#fff}.bossc .c-head .ic{background:#ffd23f;color:#17344d}.bossc .c-body{color:#fff}
+
+/* Checkpoints, metrics and finale tiles are smaller members of the same family. */
+.cf-plate{background:#fff8e9;border:3px solid var(--ink);border-radius:17px 17px 17px 6px;padding:10px 11px 11px;box-shadow:7px 8px 0 rgba(23,52,77,.17);font-size:13px;font-weight:900;line-height:1.35}
+.cf-plate b{display:inline-block;margin:-2px 2px 5px -2px;padding:4px 7px;border-radius:9px;background:#ffd23f;color:var(--ink);font-family:var(--body-font);font-size:11px;letter-spacing:.4px}.cf-plate span{display:block;margin-top:3px;font-size:11.5px;font-weight:800;opacity:.62}
+.statgrid{gap:9px}.stat{min-height:61px;display:flex;flex-direction:column;justify-content:center;background:#eaf4fc;border:0;border-radius:14px;padding:9px;box-shadow:inset 0 0 0 2px rgba(84,174,225,.28)}.stat b{color:#376f9e;font-size:20px}.stat span{font-size:10.5px;line-height:1.2;opacity:.72}
+.score-grid{gap:8px}.score-grid span{min-height:52px;background:#fff0c5;border:0;border-radius:14px;padding:9px 10px;box-shadow:inset 0 0 0 2px rgba(255,210,63,.50);font-size:11.5px}.score-grid b{color:#da2b63;font-family:var(--body-font);font-size:15px;font-weight:900}
+.final-score{background:linear-gradient(145deg,#fff8e9,#fff1c8)}
+
+/* The title signs use the same chapter accent mapping as their cards. */
+.levelsign{--level-accent:#da2b63;--level-accent-2:#f06776}
+.background-level{--level-accent:#11b9df;--level-accent-2:#2fb84c}.startup-level{--level-accent:#ff921f;--level-accent-2:#f06776}.corporate-level{--level-accent:#54aee1;--level-accent-2:#ffd23f}.sidequest-level{--level-accent:#7964c9;--level-accent-2:#da2b63}.material-level{--level-accent:#2fb89e;--level-accent-2:#ffd23f}.finale-level{--level-accent:#da2b63;--level-accent-2:#ffd23f}
+.levelsign .ls-kicker{background:linear-gradient(90deg,var(--level-accent),var(--level-accent-2));border:0;border-radius:18px;box-shadow:4px 5px 0 rgba(23,52,77,.17)}
+.levelsign .ls-name{background:#fff8e9;border:3px solid var(--ink);border-radius:17px 17px 17px 6px;box-shadow:8px 9px 0 rgba(23,52,77,.17)}
+
+/* Supporting UI follows the same soft-corner, solid-shadow treatment. */
+.chips{gap:9px}.chip{background:#17344d;color:#fff;border:0;border-radius:15px;padding:9px 11px;box-shadow:4px 5px 0 rgba(23,52,77,.22);font-family:var(--body-font);font-size:10px;font-weight:900;letter-spacing:.65px}
+.contact{gap:9px;margin-top:14px}.contact a{background:#ffd23f;color:#17344d;border:0;border-radius:13px;padding:9px 11px;box-shadow:4px 5px 0 rgba(23,52,77,.18);font-family:var(--body-font);font-size:10px;font-weight:900;letter-spacing:.45px}.contact a .ic{color:#17344d}
+#again{margin-top:14px;background:#2fb84c;color:#fff;border:0;border-radius:13px;padding:11px 14px;box-shadow:4px 5px 0 rgba(23,52,77,.22);font-family:var(--body-font);font-size:11px;font-weight:900;letter-spacing:.55px}
+.postsign .pt{background:#fff8e9;border:3px solid var(--ink);border-radius:15px 15px 15px 5px;box-shadow:6px 7px 0 rgba(23,52,77,.16);font-family:var(--body-font);font-size:9px;font-weight:900;letter-spacing:.5px}
+.player-card .c-body{line-height:1.62}
+
 @media (max-width:900px){
   .opening-art{left:350px;transform:scale(.82);transform-origin:0 100%}
   #title{width:450px}
@@ -753,6 +817,8 @@ body{background:#17344d}
   .hudchip{font-size:8px;padding:7px 9px}
   #year b{font-size:11px}
   .levelsign .ls-name{font-size:19px}
+  .c-head{grid-template-columns:29px minmax(0,1fr);font-size:9.5px}.c-head .ic{width:29px;height:29px;padding:6px}
+  .card{padding:18px 19px 19px}
   .statrow .sn{width:150px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -802,7 +868,7 @@ body{background:#17344d}
     </div>
 
     <!-- ============ LEVEL 1 · BACKGROUND ============ -->
-    <div class="levelsign light" style="left:1500px">
+    <div class="levelsign light background-level" style="left:1500px">
       <div class="ls-kicker">LEVEL 1 · 2006–2012</div>
       <div class="ls-name">BACKGROUND</div>
     </div>
@@ -814,7 +880,7 @@ body{background:#17344d}
 
     <div class="crane" style="left:2020px"><div class="mast"></div><div class="jib"></div><div class="cab"></div><div class="line"></div><div class="hook"></div></div>
 
-    <div class="card" style="left:2330px">
+    <div class="card story-card background-card credential-card" style="left:2330px">
       <div class="c-head"><svg class="ic"><use href="#i-bridge"/></svg><span>CIVIL ENGINEERING &amp; ARCHITECTURE TECHNOLOGIES</span></div>
       <div class="c-body credential-year">2006–2012</div>
     </div>
@@ -831,7 +897,7 @@ body{background:#17344d}
       <rect x="578" y="120" width="34" height="80" fill="#7d8aa0" stroke="#1b1035" stroke-width="6"/>
     </svg>
 
-    <div class="card" style="left:3650px">
+    <div class="card story-card background-card" style="left:3650px">
       <div class="c-head"><svg class="ic"><use href="#i-hammer"/></svg><span>FIRST JOBS · ON SITE</span></div>
       <div class="c-body">My first jobs were on construction sites while I was still studying. Plans met weather, budgets and people who knew the job better than I did. It was the fastest way to learn that useful work has consequences.</div>
     </div>
@@ -850,26 +916,26 @@ body{background:#17344d}
     </div>
 
     <!-- ============ LEVEL 2 · STARTUP LIFE ============ -->
-    <div class="levelsign light" style="left:5290px">
+    <div class="levelsign light startup-level" style="left:5290px">
       <div class="ls-kicker">LEVEL 2 · 2012–2014</div>
       <div class="ls-name">LIVING THE STARTUP LIFE</div>
     </div>
 
     <div class="cloudplat degree-cloud" style="left:5820px;bottom:calc(var(--ground-h) + 220px)"></div>
-    <div class="card mini nopole side-degree" style="left:5845px;bottom:calc(var(--ground-h) + 274px)">
+    <div class="card mini nopole side-degree degree-card startup-card" style="left:5845px;bottom:calc(var(--ground-h) + 274px)">
       <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>MSc · COMPUTATIONAL ENGINEERING</span></div>
       <div class="c-body"><b>2012–2014</b><br><span class="dim">Software became my new engineering material.</span></div>
     </div>
 
     <div class="conveyor" style="left:6440px"><div class="belt"></div><div class="bx" style="left:16px">&#9632;</div><div class="bx b2">&#9650;</div><div class="bx b3">&#9679;</div></div>
 
-    <div class="card" style="left:6480px">
+    <div class="card story-card startup-card" style="left:6480px">
       <div class="c-head"><svg class="ic"><use href="#i-cart"/></svg><span>STARTUP QUEST · MEQUEDOUNO.COM</span></div>
       <div class="c-body">I joined a small e-commerce team and worked on the data platform, demand forecasts and logistics. There was nowhere for a fuzzy idea to hide: we built it, put it in front of users and saw what happened.</div>
     </div>
 
     <div class="qblock power-block" style="left:7180px;bottom:calc(var(--ground-h) + 170px)"><span>?</span><div class="power-flower" aria-hidden="true"><i></i></div></div>
-    <div class="card mini nopole" style="left:7070px;bottom:calc(var(--ground-h) + 310px)">
+    <div class="card mini nopole powerup-card startup-card" style="left:7070px;bottom:calc(var(--ground-h) + 310px)">
       <div class="c-head"><svg class="ic"><use href="#i-code"/></svg><span>POWER-UP FOUND</span></div>
       <div class="c-body"><b>CODING +10</b> — the ability to turn an idea into something people can actually use.</div>
     </div>
@@ -880,7 +946,7 @@ body{background:#17344d}
     </div>
 
     <!-- ============ LEVEL 3 · THE CORPORATE CLIMB ============ -->
-    <div class="levelsign light" style="left:8290px">
+    <div class="levelsign light corporate-level" style="left:8290px">
       <div class="ls-kicker">LEVEL 3 · 2014–2024</div>
       <div class="ls-name">CLIMBING THE<br>CORPORATE LADDER</div>
     </div>
@@ -909,7 +975,7 @@ body{background:#17344d}
     <div class="checkflag" style="left:11260px;bottom:calc(var(--ground-h) + 150px)"><div class="cf-pole"></div><div class="cf-flag"></div>
       <div class="cf-plate"><b>2017</b> · RANK 3<br>Director, Digital Analytics<br><span>&amp; Customer Journey</span></div></div>
 
-    <div class="card" style="left:11540px;bottom:calc(var(--ground-h) + 176px)">
+    <div class="card story-card corporate-card" style="left:11540px;bottom:calc(var(--ground-h) + 176px)">
       <div class="c-head"><svg class="ic"><use href="#i-users"/></svg><span>FIRST TEAM BUILT</span></div>
       <div class="c-body">I hired my first digital analytics team and learned the work is not to have every answer. It is to make the problem clear, raise the standard and create room for good people to do their best work.</div>
     </div>
@@ -917,7 +983,7 @@ body{background:#17344d}
     <div class="checkflag" style="left:12280px;bottom:calc(var(--ground-h) + 186px)"><div class="cf-pole"></div><div class="cf-flag"></div>
       <div class="cf-plate"><b>2018</b> · RANK 4<br>Director, AI &amp; ML<br><span>CaixaBank Advanced Analytics</span></div></div>
 
-    <div class="card" style="left:12560px;width:540px;bottom:calc(var(--ground-h) + 212px)">
+    <div class="card metric-card corporate-card" style="left:12560px;width:540px;bottom:calc(var(--ground-h) + 212px)">
       <div class="c-head"><svg class="ic"><use href="#i-gear"/></svg><span>SCALING THE MACHINE · 2018–2024</span></div>
       <div class="statgrid">
         <div class="stat"><b>30</b><span>cross-functional team</span></div>
@@ -930,7 +996,7 @@ body{background:#17344d}
     </div>
 
     <div class="cloudplat degree-cloud mba-cloud" style="left:13270px;bottom:calc(var(--ground-h) + 472px)"></div>
-    <div class="card mini nopole side-degree" style="left:13295px;bottom:calc(var(--ground-h) + 528px)">
+    <div class="card mini nopole side-degree degree-card corporate-card" style="left:13295px;bottom:calc(var(--ground-h) + 528px)">
       <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>MBA · EXECUTIVE MANAGEMENT</span></div>
       <div class="c-body"><b>2019–2021</b><br><span class="dim">A wider lens on the business behind the models.</span></div>
     </div>
@@ -942,13 +1008,13 @@ body{background:#17344d}
       <div class="d-wing back"></div><div class="d-tail"></div><div class="d-body"></div><div class="d-wing front"></div>
       <div class="d-neck"></div><div class="d-head"><i class="d-eye"></i><i class="d-horn"></i><i class="d-jaw"></i></div><div class="d-fire"></div>
     </div>
-    <div class="card bossc nopole" style="left:13820px;bottom:calc(var(--ground-h) + 572px)">
+    <div class="card bossc boss-card nopole" style="left:13820px;bottom:calc(var(--ground-h) + 572px)">
       <div class="c-head"><svg class="ic"><use href="#i-flag"/></svg><span>BOSS FIGHT · 2021 · THE MERGER</span></div>
       <div class="c-body"><b>Bankia</b> — Europe’s largest banking integration. We combined the commercial ML systems of two banks: <b>90 new models · 450+ features · ≈€4M uplift</b>.</div>
     </div>
 
     <div class="chest" style="left:14760px;bottom:calc(var(--ground-h) + 258px)"><div class="glow"></div><div class="lid"></div><div class="box"></div><div class="lock"></div></div>
-    <div class="card mini nopole" style="left:14680px;bottom:calc(var(--ground-h) + 358px)">
+    <div class="card mini nopole reward-card corporate-card" style="left:14680px;bottom:calc(var(--ground-h) + 358px)">
       <div class="c-head"><svg class="ic"><use href="#i-cloud"/></svg><span>TREASURE FOUND</span></div>
       <div class="c-body">Migration to <b>Google Cloud / Vertex AI</b>; XGBoost &#8594; TabNet. <b>&gt;1M&#8364;</b> return.</div>
     </div>
@@ -959,7 +1025,7 @@ body{background:#17344d}
     </div>
 
     <!-- ============ BONUS · SIDE QUESTS (VERTICAL CLIMB) ============ -->
-    <div class="levelsign light" style="left:15900px">
+    <div class="levelsign light sidequest-level" style="left:15900px">
       <div class="ls-kicker">BONUS LEVEL · 2019–2026</div>
       <div class="ls-name">SIDE QUESTS</div>
     </div>
@@ -970,25 +1036,25 @@ body{background:#17344d}
 
     <!-- the shaft: x ~16600, camY 0 → 3800 -->
     <div class="cloudplat" style="left:16360px;bottom:calc(var(--ground-h) + 700px)"></div>
-    <div class="card nopole" style="left:16390px;width:400px;bottom:calc(var(--ground-h) + 760px)">
+    <div class="card nopole sidequest-card teaching-card" style="left:16390px;width:400px;bottom:calc(var(--ground-h) + 760px)">
       <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>BUILDING CLASSROOMS · 2019–2022</span></div>
       <div class="c-body">At <b>Nuclio Digital School</b>, I built the Data Science bootcamps in Barcelona, Madrid and online: curriculum, faculty and the awkward first cohort where every decision was still ours to make. Teaching forced my thinking to become clearer.</div>
     </div>
 
     <div class="cloudplat" style="left:16400px;bottom:calc(var(--ground-h) + 1630px)"></div>
-    <div class="card nopole" style="left:16420px;width:380px;bottom:calc(var(--ground-h) + 1690px)">
+    <div class="card nopole sidequest-card teaching-card" style="left:16420px;width:380px;bottom:calc(var(--ground-h) + 1690px)">
       <div class="c-head"><svg class="ic"><use href="#i-chalk"/></svg><span>TEACHING · LA SALLE &amp; ISDI</span></div>
       <div class="c-body">Teaching keeps me close to first principles. If I cannot make an idea clear enough to teach, I probably do not understand it well enough to lead with it.</div>
     </div>
 
     <div class="cloudplat" style="left:16480px;bottom:calc(var(--ground-h) + 2090px)"></div>
-    <div class="card nopole" style="left:16500px;width:390px;bottom:calc(var(--ground-h) + 2150px)">
+    <div class="card nopole sidequest-card certification-card" style="left:16500px;width:390px;bottom:calc(var(--ground-h) + 2150px)">
       <div class="c-head"><svg class="ic"><use href="#i-cloud"/></svg><span>GOOGLE CLOUD · PROFESSIONAL</span></div>
       <div class="c-body"><b>Professional Machine Learning Engineer</b> and <b>Professional Cloud Architect</b>. Two certifications earned to test my hands-on understanding against the systems teams actually run.</div>
     </div>
 
     <div class="cloudplat" style="left:16380px;bottom:calc(var(--ground-h) + 2560px)"></div>
-    <div class="card nopole" style="left:16400px;width:390px;bottom:calc(var(--ground-h) + 2620px)">
+    <div class="card nopole sidequest-card program-card" style="left:16400px;width:390px;bottom:calc(var(--ground-h) + 2620px)">
       <div class="c-head"><svg class="ic"><use href="#i-book"/></svg><span>ESADE · TWO NEW PERSPECTIVES</span></div>
       <div class="c-body"><b>Leadership Acceleration Program</b> and <b>General Management Program</b>. I keep studying because every bigger role changes the questions — and because curiosity is easier to protect when it has somewhere to go.</div>
     </div>
@@ -1003,7 +1069,7 @@ body{background:#17344d}
     </div>
 
     <!-- ============ LEVEL 4 · BACK TO THE MATERIAL ============ -->
-    <div class="levelsign dark" style="left:18720px">
+    <div class="levelsign dark material-level" style="left:18720px">
       <div class="ls-kicker">LEVEL 4 · 2024–NOW</div>
       <div class="ls-name">BACK TO<br>THE MATERIAL</div>
     </div>
@@ -1016,7 +1082,7 @@ body{background:#17344d}
       <div class="press-output"></div>
     </div>
 
-    <div class="card" style="left:19620px">
+    <div class="card story-card product-card material-card" style="left:19620px">
       <div class="c-head"><svg class="ic"><use href="#i-press"/></svg><span>HEAD OF AI · HP INDUSTRIAL</span></div>
       <div class="c-body">I went back to a small team and a physical product. We built the AI capability from zero — product, engineering and operations in one room — and worked directly with the people who run industrial presses every day.</div>
     </div>
@@ -1028,7 +1094,7 @@ body{background:#17344d}
       <div class="hull"><i class="r-stripe"></i><b>HP<br>NIO</b></div><div class="nose"></div><div class="win"><i></i></div>
     </div>
 
-    <div class="card" style="left:20530px;bottom:calc(var(--ground-h) + 150px)">
+    <div class="card story-card product-card material-card" style="left:20530px;bottom:calc(var(--ground-h) + 150px)">
       <div class="c-head"><svg class="ic"><use href="#i-robot"/></svg><span>SHIPPED · HP NIO · MAY 2025</span></div>
       <div class="c-body">We built Nio so press operators could ask a plain-language question and get an answer grounded in what their machine was doing right now. Six months from a blank page to the Dscoop stage — with diagnostics that went from minutes to seconds.</div>
     </div>
@@ -1037,13 +1103,13 @@ body{background:#17344d}
       <span class="chip">CODING THE PRODUCT</span><span class="chip">PYDANTIC-GRAPH</span><span class="chip">DYNAMODB MEMORY</span><span class="chip">LANGFUSE OBSERVABILITY</span>
     </div>
 
-    <div class="card role-card" style="left:21680px">
+    <div class="card role-card material-card" style="left:21680px">
       <div class="c-head"><svg class="ic"><use href="#i-users"/></svg><span>HEAD OF AI PRODUCTS &amp; UX · 2026–NOW</span></div>
       <div class="c-body">Designing the user experiences AI makes possible — not adding intelligence to yesterday’s interfaces, but rethinking how people and machines will work together.</div>
     </div>
 
     <div class="cloudplat degree-cloud phd-cloud" style="left:22210px;bottom:calc(var(--ground-h) + 250px)"></div>
-    <div class="card mini nopole side-degree" style="left:22235px;bottom:calc(var(--ground-h) + 306px)">
+    <div class="card mini nopole side-degree degree-card material-card" style="left:22235px;bottom:calc(var(--ground-h) + 306px)">
       <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>PhD · COMPUTATIONAL ENGINEERING</span></div>
       <div class="c-body"><b>2026–2030?</b><br><span class="dim">Research Affiliate · UPC. Back where this run began, with better questions.</span></div>
     </div>
@@ -1059,12 +1125,12 @@ body{background:#17344d}
     <div class="fw f2" style="left:24340px;bottom:500px"></div>
     <div class="fw f3" style="left:24900px;bottom:440px"></div>
 
-    <div class="levelsign dark" style="left:23900px;bottom:calc(var(--ground-h) + 380px);width:520px">
+    <div class="levelsign dark finale-level" style="left:23900px;bottom:calc(var(--ground-h) + 380px);width:520px">
       <div class="ls-kicker">2006 &#8594; 2026</div>
       <div class="ls-name">QUEST COMPLETE</div>
     </div>
 
-    <div class="card nopole final-score" style="left:23920px;width:530px;bottom:calc(var(--ground-h) + 120px)">
+    <div class="card nopole final-score final-card" style="left:23920px;width:530px;bottom:calc(var(--ground-h) + 120px)">
       <div class="c-head"><svg class="ic"><use href="#i-star"/></svg><span>FINAL SCORE</span></div>
       <div class="score-grid">
         <span><b>4</b> industries</span><span><b>100s</b> of ML models trained</span><span><b>≈100</b> different teammates led</span>
@@ -1072,7 +1138,7 @@ body{background:#17344d}
       </div>
     </div>
 
-    <div class="card" style="left:24540px;width:540px;bottom:calc(var(--ground-h) + 120px)">
+    <div class="card player-card final-card" style="left:24540px;width:540px;bottom:calc(var(--ground-h) + 120px)">
       <div class="c-head"><svg class="ic"><use href="#i-users"/></svg><span>PLAYER 2 — YOUR RUN</span></div>
       <div class="c-body">Careers are played one level at a time.<br>&#9654; Stay close to the material and the people doing the work.<br>&#9654; Pick boss fights that teach you something.<br>&#9654; Protect a life outside work; balance is part of the system, not a reward at the end.<br>&#9654; Leave every level with something real in the world.
         <div class="contact">
