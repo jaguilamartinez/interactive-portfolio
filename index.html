@@ -62,12 +62,14 @@ body{font-family:var(--body-font);color:var(--ink);background:#0b1030;overflow-x
 #progress{height:8px;background:rgba(0,0,0,.45)}
 #pfill{height:100%;width:0;background:linear-gradient(90deg,#ffce3a,#ff9f1c)}
 .ptick{position:absolute;top:0;width:2px;height:8px;background:rgba(255,255,255,.6)}
-#hudrow{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 14px;gap:10px}
-.hudchip{background:rgba(12,8,34,.82);border:3px solid #fff;border-radius:10px;color:#fff;font-family:var(--px-font);font-size:10px;line-height:1.7;padding:9px 12px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+#hudrow{display:flex;justify-content:space-between;align-items:stretch;padding:12px 14px;gap:10px}
+.hudchip{display:flex;align-items:center;justify-content:center;min-height:50px;background:rgba(12,8,34,.82);border:3px solid #fff;border-radius:10px;color:#fff;font-family:var(--px-font);font-size:10px;line-height:1.2;padding:9px 12px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 #lvl{max-width:62vw}
-#right{display:flex;gap:8px}
-#year b{color:var(--gold);font-size:13px}
-#xp b{color:var(--gold)}
+#hudleft,#right{display:flex;align-items:stretch;gap:8px}
+#year,#xp{gap:7px;white-space:nowrap}
+#year b,#xp b{display:inline-flex;align-items:center;line-height:1;color:var(--gold);font-size:13px}
+#restartTop{pointer-events:auto;cursor:pointer;appearance:none;border-color:#fff;background:#da2b63;transition:transform .15s ease,box-shadow .15s ease}
+#restartTop:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 #hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:rgba(12,8,34,.82);border:3px solid #fff;border-radius:12px;color:#fff;font-family:var(--px-font);font-size:9px;line-height:1.9;padding:10px 14px;text-align:center;transition:opacity .5s;pointer-events:none}
 #hint .blink{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -842,6 +844,64 @@ body{background:#17344d}
 .lesson .career-quote,.bossc .career-quote{background:rgba(255,255,255,.12);border-left-color:#ffd23f;color:#fff}.lesson .career-quote span,.bossc .career-quote span{color:#ffd23f}
 .advice-intro{margin-bottom:11px;font-size:15px;font-weight:900}.advice-list{display:grid;gap:7px}.advice-list span{position:relative;display:block;padding-left:20px}.advice-list span::before{content:"→";position:absolute;left:0;top:0;color:#da2b63;font-weight:900}.player-card .career-quote{margin-top:15px;background:#fff0c5;border-left-color:#da2b63}.player-card .career-quote span{color:#da2b63}
 
+/* Final illustration polish: grounded anatomy, clearer landmarks and connected props. */
+.oa-crab::after{
+  left:8px;right:8px;bottom:-20px;width:auto;height:26px;rotate:0;box-shadow:none;background:
+    linear-gradient(70deg,transparent 0 39%,#d92b43 40% 63%,transparent 64%) 0 0/22px 26px no-repeat,
+    linear-gradient(82deg,transparent 0 39%,#d92b43 40% 63%,transparent 64%) 23px 0/22px 26px no-repeat,
+    linear-gradient(98deg,transparent 0 39%,#d92b43 40% 63%,transparent 64%) 46px 0/22px 26px no-repeat,
+    linear-gradient(110deg,transparent 0 39%,#d92b43 40% 63%,transparent 64%) 69px 0/22px 26px no-repeat
+}
+.animal-crab::after{
+  left:6px;right:6px;bottom:-21px;width:auto;height:27px;rotate:0;box-shadow:none;background:
+    linear-gradient(70deg,transparent 0 39%,var(--crab) 40% 63%,transparent 64%) 0 0/21px 27px no-repeat,
+    linear-gradient(82deg,transparent 0 39%,var(--crab) 40% 63%,transparent 64%) 22px 0/21px 27px no-repeat,
+    linear-gradient(98deg,transparent 0 39%,var(--crab) 40% 63%,transparent 64%) 44px 0/21px 27px no-repeat,
+    linear-gradient(110deg,transparent 0 39%,var(--crab) 40% 63%,transparent 64%) 66px 0/21px 27px no-repeat
+}
+
+/* A friendly, substantial bank rather than a generic classical facade. */
+.facade{width:360px;height:238px;z-index:3;filter:drop-shadow(0 10px 0 rgba(23,52,77,.16))}
+.facade .roof{
+  top:0;left:12px;width:336px;height:78px;border:4px solid var(--ink);border-bottom:0;background:#fff8e9;
+  clip-path:polygon(50% 0,100% 70%,100% 100%,0 100%,0 70%);filter:none
+}
+.facade::before{
+  content:"€";position:absolute;left:150px;top:17px;width:60px;height:60px;display:grid;place-items:center;z-index:5;
+  border:4px solid var(--ink);border-radius:50%;background:#ffd23f;color:#17344d;font-size:27px;font-weight:900;box-shadow:0 5px 0 rgba(23,52,77,.16)
+}
+.facade .base{top:74px;left:24px;right:24px;bottom:10px;padding:0 20px 14px;background:#eaf5f5;border:4px solid var(--ink);gap:22px;overflow:visible}
+.facade .base::before{content:"";position:absolute;left:119px;bottom:0;width:66px;height:88px;border:4px solid var(--ink);border-bottom:0;border-radius:34px 34px 0 0;background:linear-gradient(90deg,#315776 0 48%,#17344d 49% 52%,#315776 53%)}
+.facade .base::after{content:"";position:absolute;left:-17px;right:-17px;bottom:-22px;height:22px;border:4px solid var(--ink);background:repeating-linear-gradient(90deg,#ffd23f 0 34px,#fff8e9 34px 68px);border-radius:0 0 8px 8px}
+.facade .col{position:relative;width:29px;height:112px;border:3px solid var(--ink);border-radius:15px 15px 3px 3px;background:linear-gradient(90deg,#fff 0 25%,#c9dce4 26% 52%,#fff 53% 78%,#b5ced9 79%)}
+.facade .col::before{content:"";position:absolute;left:-7px;right:-7px;top:-7px;height:11px;border:3px solid var(--ink);border-radius:6px;background:#fff8e9}
+.facade .sign{top:81px;z-index:6;padding:7px 12px;border:3px solid var(--ink);background:#54aee1;color:#fff;box-shadow:4px 5px 0 rgba(23,52,77,.18)}
+
+/* The merger boss reads as one coherent, expressive dragon. */
+.dragon{width:330px;height:245px;filter:drop-shadow(0 11px 0 rgba(23,52,77,.18))}
+.d-body{left:92px;top:104px;width:158px;height:87px;border:5px solid #17344d;border-radius:54% 48% 48% 52%;background:#df3f58;rotate:-3deg;z-index:3}
+.d-body::before{content:"";position:absolute;left:11px;top:62px;width:132px;height:40px;background:radial-gradient(ellipse at 22% 48%,#f7a545 0 22px,#17344d 23px 27px,transparent 28px),radial-gradient(ellipse at 78% 48%,#f7a545 0 22px,#17344d 23px 27px,transparent 28px);z-index:4}
+.d-body::after{left:40px;top:15px;width:78px;height:55px;border:0;border-radius:50%;background:#f7a545;box-shadow:inset 0 8px rgba(255,210,63,.28)}
+.d-neck{left:213px;top:72px;width:61px;height:104px;border-color:#17344d;border-radius:48% 52% 32% 45%;background:#df3f58;rotate:-20deg;z-index:2}
+.d-head{right:3px;top:34px;width:102px;height:71px;border-color:#17344d;border-radius:55% 45% 50% 42%;background:#df3f58;rotate:3deg;z-index:5}
+.d-head::before{right:-30px;bottom:5px;width:53px;height:31px;border-color:#17344d;background:#f06776;border-radius:8px 56% 56% 8px}
+.d-eye{right:22px;top:17px;width:15px;height:15px;border-color:#17344d}.d-eye::after{background:#17344d}
+.d-horn{left:14px;top:-29px;width:18px;height:39px;border-color:#17344d;background:#fff1c7;rotate:-10deg}
+.d-jaw{right:-26px;bottom:-12px;width:61px;height:20px;border-color:#17344d;background:#b92546;border-radius:3px 3px 50% 50%}
+.d-wing{border-color:#17344d;background:#7964c9;z-index:1;filter:drop-shadow(0 5px 0 rgba(23,52,77,.12))}
+.d-wing.back{left:39px;top:41px;width:126px;height:117px;rotate:-19deg;opacity:.82}.d-wing.front{left:112px;top:35px;width:122px;height:121px;rotate:8deg}
+.d-wing::after{content:"";position:absolute;inset:18px 17px 25px;border-top:4px solid rgba(255,255,255,.35);rotate:-16deg}
+.d-tail{left:-2px;top:129px;width:117px;height:42px;border-color:#df3f58;z-index:1}.d-tail::after{border-right-color:#ffd23f}
+.d-fire{right:-78px;top:65px;width:74px;height:34px;border-color:#17344d;z-index:6}
+
+.ai-box{z-index:8;filter:drop-shadow(0 8px 0 rgba(23,52,77,.18))}
+.maker-crab{z-index:8}
+
+/* The final pennant is a real attached flag, not a detached CSS border triangle. */
+.flagpole .fl{left:28px;bottom:8px;width:90px;height:52px;border:0;background:#2fb84c;clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(4px 5px 0 rgba(23,52,77,.22));rotate:0;transform-origin:0 50%}
+@keyframes raiseFinalFlag{0%{transform:translateY(0) scaleX(.12)}70%{transform:translateY(-276px) scaleX(.92)}100%{transform:translateY(-276px) scaleX(1)}}
+.score-grid span:first-child{font-size:10.5px;line-height:1.25}.score-grid small{display:block;margin-top:4px;font-size:8.5px;font-weight:800;line-height:1.25;opacity:.68}
+
 @media (max-width:900px){
   .opening-art{left:350px;transform:scale(.82);transform-origin:0 100%}
   #title{width:450px}
@@ -897,7 +957,6 @@ body{background:#17344d}
       <div class="t-kick">PLAYER 1 · INSERT COIN</div>
       <h1>JUAN ÁGUILA</h1>
       <div class="t-sub">LEADERSHIP ACCELERATION PROGRAM</div>
-      <p class="t-intro">A career rarely feels like a plan while you are living it. This is mine: the work, the pivots and the lessons I wish I had heard earlier.</p>
       <div class="t-start">&#9654; SCROLL TO START</div>
     </div>
 
@@ -940,12 +999,12 @@ body{background:#17344d}
       <rect x="8" y="120" width="34" height="80" fill="#7d8aa0" stroke="#1b1035" stroke-width="6"/>
       <rect x="578" y="120" width="34" height="80" fill="#7d8aa0" stroke="#1b1035" stroke-width="6"/>
     </svg>
-    <div class="world-animal animal-crab engineer-crab" style="left:3180px;bottom:calc(var(--ground-h) + 76px)" aria-hidden="true"><i></i><b></b></div>
+    <div class="world-animal animal-crab engineer-crab" style="left:2825px" aria-hidden="true"><i></i><b></b></div>
 
     <div class="card story-card background-card" style="left:3650px">
-      <div class="c-head"><svg class="ic"><use href="#i-hammer"/></svg><span>FIRST JOBS · ON SITE</span></div>
-      <div class="c-body">I took my first jobs on construction sites while I was still studying. The weather ignored the plan, budgets were real, and experienced crews could spot nonsense immediately. I learned early that useful work has to survive contact with reality.
-        <blockquote class="career-quote"><span>FIELD NOTE</span>“Reality is a better teacher than certainty.”</blockquote>
+      <div class="c-head"><svg class="ic"><use href="#i-hammer"/></svg><span>FIRST JOBS · DRAWINGS &amp; SITES</span></div>
+      <div class="c-body">My first jobs mixed construction projects, site visits and plenty of architectural CAD—the glamorous life of a junior engineer. I learned how drawings become decisions, how quickly tidy plans meet messy reality and, just as importantly, which work I did not want to keep doing.
+        <blockquote class="career-quote"><span>FIELD NOTE</span>“I could see myself settling into a career I did not want. Changing direction was not an accident; I treated it as a project and worked at it deliberately.”</blockquote>
       </div>
     </div>
 
@@ -956,33 +1015,33 @@ body{background:#17344d}
 
     <div class="skill-garden" style="left:4720px">
       <div class="sg-title">WHAT I CARRIED FORWARD</div>
-      <div class="skill-plant tree creativity" style="--score:5;--delay:0s"><i><em></em></i><b>CREATIVITY</b><span>5/5</span></div>
-      <div class="skill-plant tree analytical" style="--score:4;--delay:.12s"><i><em></em></i><b>ANALYTICAL<br>THINKING</b><span>4/5</span></div>
-      <div class="skill-plant tree code" style="--score:3;--delay:.24s"><i><em></em></i><b>CODE</b><span>3/5</span></div>
-      <div class="skill-plant tree making" style="--score:4;--delay:.36s"><i><em></em></i><b>MAKING THINGS<br>REAL</b><span>4/5</span></div>
+      <div class="skill-plant tree creativity" style="--score:5;--delay:0s"><i><em></em></i><b>CREATIVITY</b></div>
+      <div class="skill-plant tree analytical" style="--score:4;--delay:.12s"><i><em></em></i><b>ANALYTICAL<br>THINKING</b></div>
+      <div class="skill-plant tree code" style="--score:3;--delay:.24s"><i><em></em></i><b>CODE</b></div>
+      <div class="skill-plant tree making" style="--score:4;--delay:.36s"><i><em></em></i><b>MAKING THINGS<br>REAL</b></div>
     </div>
 
     <!-- ============ LEVEL 2 · STARTUP LIFE ============ -->
     <div class="chapter-grove grove-startup" style="left:5240px" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="levelsign light startup-level" style="left:5290px">
-      <div class="ls-kicker">LEVEL 2 · 2012–2014</div>
+      <div class="ls-kicker">LEVEL 2 · 2011–2014</div>
       <div class="ls-name">LIVING THE STARTUP LIFE</div>
     </div>
 
-    <div class="cloudplat degree-cloud" style="left:5820px;bottom:calc(var(--ground-h) + 220px)"></div>
-    <div class="card mini nopole side-degree degree-card startup-card" style="left:5845px;bottom:calc(var(--ground-h) + 274px)">
-      <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>MSc · COMPUTATIONAL ENGINEERING</span></div>
-      <div class="c-body"><b>2012–2014</b><br><span class="dim">Software became another material I could build with.</span></div>
-    </div>
-    <div class="world-animal animal-turtle parcel-turtle" style="left:6210px" aria-hidden="true"><i></i><b></b></div>
+    <div class="conveyor" style="left:5520px"><div class="belt"></div><div class="bx" style="left:16px">&#9632;</div><div class="bx b2">&#9650;</div><div class="bx b3">&#9679;</div></div>
 
-    <div class="conveyor" style="left:6440px"><div class="belt"></div><div class="bx" style="left:16px">&#9632;</div><div class="bx b2">&#9650;</div><div class="bx b3">&#9679;</div></div>
-
-    <div class="card story-card startup-card" style="left:6480px">
+    <div class="card story-card startup-card" style="left:5845px">
       <div class="c-head"><svg class="ic"><use href="#i-cart"/></svg><span>STARTUP QUEST · MEQUEDOUNO.COM</span></div>
-      <div class="c-body">I joined a small e-commerce team and worked wherever the problem was: the data platform, demand forecasts, logistics. With a small team, there was nowhere for a fuzzy idea to hide. We shipped, watched what happened and changed it.
-        <blockquote class="career-quote"><span>FIELD NOTE</span>“If people cannot use it, it is still only an idea.”</blockquote>
+      <div class="c-body">At meQuedoUno.com, job descriptions lasted until the next problem. I worked across data, demand forecasting, logistics and whatever else needed doing. We built, watched, fixed and shipped again. That startup bias—to act, take responsibility and keep moving—has stayed with me throughout my career.
+        <blockquote class="career-quote"><span>FIELD NOTE</span>“Move with care, own the consequences and ask forgiveness more often than permission.”</blockquote>
       </div>
+    </div>
+    <div class="world-animal animal-turtle parcel-turtle" style="left:6330px" aria-hidden="true"><i></i><b></b></div>
+
+    <div class="cloudplat degree-cloud" style="left:6470px;bottom:calc(var(--ground-h) + 220px)"></div>
+    <div class="card mini nopole side-degree degree-card startup-card" style="left:6495px;bottom:calc(var(--ground-h) + 274px)">
+      <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>MSc · COMPUTATIONAL ENGINEERING</span></div>
+      <div class="c-body"><b>2012–2014</b><br><span class="dim">Coding became another way to turn an idea into something real.</span></div>
     </div>
 
     <div class="qblock power-block" style="left:7180px;bottom:calc(var(--ground-h) + 170px)"><span>?</span><div class="power-flower" aria-hidden="true"><i></i></div></div>
@@ -994,7 +1053,7 @@ body{background:#17344d}
 
     <div class="card lesson" style="left:7740px">
       <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 2 · PROXIMITY</span></div>
-      <div class="c-body">Five-year stories are easy. Tomorrow’s release is harder. Software is the material of digital products; staying close to it is how strategy survives contact with reality.<br><span class="lesson-note">You do not need to write every line, but you should understand what makes the product work.</span></div>
+      <div class="c-body">Many people can explain what must happen in five years with remarkable clarity. Far fewer can explain what must happen tomorrow. Staying close to the material is how strategy stays grounded, specific and useful.</div>
     </div>
 
     <!-- ============ LEVEL 3 · THE CORPORATE CLIMB ============ -->
@@ -1031,8 +1090,8 @@ body{background:#17344d}
 
     <div class="card story-card corporate-card" style="left:11540px;bottom:calc(var(--ground-h) + 176px)">
       <div class="c-head"><svg class="ic"><use href="#i-users"/></svg><span>FIRST TEAM BUILT</span></div>
-      <div class="c-body">I hired my first digital analytics team and discovered that leadership was not having every answer. It was making the problem clear, raising the standard and creating room for good people to do work they were proud of.
-        <blockquote class="career-quote"><span>FIELD NOTE</span>“Leadership is not being needed for every answer.”</blockquote>
+      <div class="c-body">My first leadership role felt like a promotion for about a week. Then I realised I had moved from senior engineer to junior manager. I had to stop proving that I could solve the problem and learn how to help other people do their best work.
+        <blockquote class="career-quote"><span>FIELD NOTE</span>“Your first team makes you a beginner again. That is the point.”</blockquote>
       </div>
     </div>
 
@@ -1078,7 +1137,7 @@ body{background:#17344d}
 
     <div class="card lesson" style="left:15300px;bottom:calc(var(--ground-h) + 192px)">
       <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 3 · SCALE</span></div>
-      <div class="c-body">Scale = People × Platforms.<br><span class="lesson-note">People create judgment. Platforms make good judgment repeatable. Build systems that make good work easier—not people easier to control.</span></div>
+      <div class="c-body">Scale = People × Platforms.<br><span class="lesson-note">Leading a team means creating clarity around the mission, trust through the culture and momentum through delivery. Platforms let that good work compound.</span></div>
     </div>
 
     <!-- ============ BONUS · SIDE QUESTS (VERTICAL CLIMB) ============ -->
@@ -1096,28 +1155,20 @@ body{background:#17344d}
     <div class="cloudplat" style="left:16360px;bottom:calc(var(--ground-h) + 700px)"></div>
     <div class="card nopole sidequest-card teaching-card" style="left:16390px;width:400px;bottom:calc(var(--ground-h) + 760px)">
       <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>BUILDING CLASSROOMS · 2019–2022</span></div>
-      <div class="c-body">At <b>Nuclio Digital School</b>, I helped build the Data Science bootcamps in Barcelona, Madrid and online: curriculum, faculty and the first cohorts. Teaching forced me to make my thinking clear—and exposed every shortcut I had been taking.</div>
+      <div class="c-body">At <b>Nuclio Digital School</b>, I helped build Data Science bootcamps for South Europe and Latin America: curriculum, faculty and the first cohorts. Teaching forced me to make my thinking clear—and exposed every shortcut I had been taking.<br><br><span class="dim"><b>Also along the way:</b> teaching at La Salle and ISDI kept the classroom habit alive.</span></div>
     </div>
 
     <div class="cloudplat" style="left:16400px;bottom:calc(var(--ground-h) + 1630px)"></div>
     <div class="world-animal animal-bird bird-coral" style="left:16770px;bottom:calc(var(--ground-h) + 1390px);--animal-scale:.9" aria-hidden="true"><i></i><b></b></div>
-    <div class="card nopole sidequest-card teaching-card" style="left:16420px;width:380px;bottom:calc(var(--ground-h) + 1690px)">
-      <div class="c-head"><svg class="ic"><use href="#i-chalk"/></svg><span>TEACHING · LA SALLE &amp; ISDI</span></div>
-      <div class="c-body">At <b>La Salle and ISDI</b>, I kept teaching alongside the day job. A classroom is a useful test: if I cannot explain an idea plainly, I do not understand it well enough to lead with it.
-        <blockquote class="career-quote"><span>FIELD NOTE</span>“Teaching is a stress test for understanding.”</blockquote>
-      </div>
-    </div>
-
-    <div class="cloudplat" style="left:16480px;bottom:calc(var(--ground-h) + 2090px)"></div>
-    <div class="card nopole sidequest-card certification-card" style="left:16500px;width:390px;bottom:calc(var(--ground-h) + 2150px)">
+    <div class="card nopole sidequest-card certification-card" style="left:16420px;width:390px;bottom:calc(var(--ground-h) + 1690px)">
       <div class="c-head"><svg class="ic"><use href="#i-cloud"/></svg><span>GOOGLE CLOUD · PROFESSIONAL</span></div>
-      <div class="c-body"><b>Professional Machine Learning Engineer</b> and <b>Professional Cloud Architect</b>. Not for the badges: I wanted to test my hands-on understanding against the systems teams actually run.</div>
+      <div class="c-body"><b>Professional Machine Learning Engineer</b><br><b>Professional Cloud Architect</b></div>
     </div>
 
-    <div class="cloudplat" style="left:16380px;bottom:calc(var(--ground-h) + 2560px)"></div>
+    <div class="cloudplat" style="left:16380px;bottom:calc(var(--ground-h) + 2380px)"></div>
     <div class="world-animal animal-bird bird-cyan" style="left:16410px;bottom:calc(var(--ground-h) + 2960px);--animal-scale:.78;animation-delay:-1.1s" aria-hidden="true"><i></i><b></b></div>
     <div class="world-animal animal-bird bird-violet" style="left:16880px;bottom:calc(var(--ground-h) + 3150px);--animal-scale:1.05;animation-delay:-.5s" aria-hidden="true"><i></i><b></b></div>
-    <div class="card nopole sidequest-card program-card" style="left:16400px;width:390px;bottom:calc(var(--ground-h) + 2620px)">
+    <div class="card nopole sidequest-card program-card" style="left:16400px;width:390px;bottom:calc(var(--ground-h) + 2440px)">
       <div class="c-head"><svg class="ic"><use href="#i-book"/></svg><span>ESADE · TWO NEW PERSPECTIVES</span></div>
       <div class="c-body"><b>Leadership Acceleration Program</b> and <b>General Management Program</b>. They gave me protected space to think beyond the next delivery. Every bigger role changes the questions; curiosity needs somewhere to go.</div>
     </div>
@@ -1132,11 +1183,11 @@ body{background:#17344d}
     </div>
     <div class="world-animal animal-turtle scholar-turtle" style="left:17610px;bottom:calc(var(--ground-h) + 3790px)" aria-hidden="true"><i></i><b></b></div>
 
-    <!-- ============ LEVEL 4 · BACK TO THE MATERIAL ============ -->
+    <!-- ============ LEVEL 4 · STAYING AT THE FRONTIER ============ -->
     <div class="chapter-grove grove-material" style="left:18590px" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="levelsign dark material-level" style="left:18720px">
       <div class="ls-kicker">LEVEL 4 · 2024–NOW</div>
-      <div class="ls-name">BACK TO<br>THE MATERIAL</div>
+      <div class="ls-name">STAYING AT<br>THE FRONTIER</div>
     </div>
 
     <div class="pressm" style="left:19080px" aria-label="HP Indigo digital press illustration">
@@ -1150,10 +1201,10 @@ body{background:#17344d}
 
     <div class="card story-card product-card material-card" style="left:19620px">
       <div class="c-head"><svg class="ic"><use href="#i-press"/></svg><span>HEAD OF AI · HP INDUSTRIAL</span></div>
-      <div class="c-body">I chose to go back to a small team and a physical product. We built the AI capability from zero, with product, engineering and operations in the same room, working directly with the people who run industrial presses every day.</div>
+      <div class="c-body">I chose to go back to a small team and a physical product. We built the AI capability from zero, with product, engineering and operations in the same room, focused on products that could make a measurable difference on the factory floor.</div>
     </div>
 
-    <div class="robot" style="left:20200px"><div class="ant"></div><div class="rh"><div class="re l"></div><div class="re r"></div></div><div class="rb"></div><div class="rl a"></div><div class="rl b"></div></div>
+    <div class="robot ai-box" style="left:20475px"><div class="ant"></div><div class="rh"><div class="re l"></div><div class="re r"></div></div><div class="rb"></div><div class="rl a"></div><div class="rl b"></div></div>
 
     <div class="rocket" style="left:20360px" aria-label="HP Nio product rocket">
       <div class="r-glow"></div><div class="flame"></div><div class="rocket-booster l"></div><div class="rocket-booster r"></div><div class="nozzle"></div><div class="fin l"></div><div class="fin r"></div>
@@ -1162,7 +1213,7 @@ body{background:#17344d}
 
     <div class="card story-card product-card material-card" style="left:20530px;bottom:calc(var(--ground-h) + 150px)">
       <div class="c-head"><svg class="ic"><use href="#i-robot"/></svg><span>SHIPPED · HP NIO · MAY 2025</span></div>
-      <div class="c-body">We built Nio so a press operator could ask a plain-language question and get an answer grounded in what the machine was doing right now. From a blank page to the Dscoop stage in six months. Diagnostics that took minutes now took seconds.
+      <div class="c-body">We built Nio so a press operator could ask a plain-language question and get an answer grounded in what the machine was doing right now. From a blank page to the Dscoop stage in months. Diagnostics that took minutes now took seconds.
         <blockquote class="career-quote"><span>FIELD NOTE</span>“A product is where the strategy becomes accountable.”</blockquote>
       </div>
     </div>
@@ -1174,7 +1225,7 @@ body{background:#17344d}
 
     <div class="card role-card material-card" style="left:21680px">
       <div class="c-head"><svg class="ic"><use href="#i-users"/></svg><span>HEAD OF AI PRODUCTS &amp; UX · 2026–NOW</span></div>
-      <div class="c-body">Now I lead AI Products &amp; UX. The work is not to add intelligence to yesterday’s interfaces. It is to design new ways for people and machines to think, decide and create together—then make those experiences useful enough to earn trust.</div>
+      <div class="c-body">Now I lead AI Products &amp; UX. My job is to turn what AI can do into experiences people actually want to use: deciding where a person should stay in control, where the machine can help and how to earn trust one useful interaction at a time.</div>
     </div>
 
     <div class="cloudplat degree-cloud phd-cloud" style="left:22210px;bottom:calc(var(--ground-h) + 250px)"></div>
@@ -1206,19 +1257,18 @@ body{background:#17344d}
     <div class="card nopole final-score final-card" style="left:23920px;width:530px;bottom:calc(var(--ground-h) + 120px)">
       <div class="c-head"><svg class="ic"><use href="#i-star"/></svg><span>FINAL SCORE</span></div>
       <div class="score-grid">
-        <span><b>4</b> industries</span><span><b>100s</b> of ML models brought to production</span><span><b>≈100</b> people across my teams</span>
+        <span><b>6</b> industries<small>construction · e-commerce · banking · insurance · edtech · technology</small></span><span><b>100s</b> of ML models brought to production</span><span><b>≈100</b> people across my teams</span>
         <span><b>100s</b> of students taught</span><span><b>10+</b> products shipped end to end</span><span><b>1</b> career still being built</span>
       </div>
     </div>
 
-    <div class="card player-card final-card" style="left:24540px;width:540px;bottom:calc(var(--ground-h) + 120px)">
+    <div class="card player-card final-card" style="left:24540px;width:540px;bottom:calc(var(--ground-h) + 26px)">
       <div class="c-head"><svg class="ic"><use href="#i-users"/></svg><span>PLAYER 2 — YOUR RUN</span></div>
       <div class="c-body"><div class="advice-intro">A career makes more sense looking backward than moving forward. You only have to play the level in front of you.</div>
         <div class="advice-list">
-          <span>Stay close to the material and the people doing the work.</span>
-          <span>Learn to build before you learn to sound certain.</span>
-          <span>Pick boss fights that teach you something.</span>
           <span>Protect a life outside work; balance is part of the system.</span>
+          <span>Stay close to the material and the people doing the work.</span>
+          <span>Pick boss fights that teach you something.</span>
           <span>Leave every level with something real in the world.</span>
         </div>
         <blockquote class="career-quote"><span>ONE LAST FIELD NOTE</span>“Build a career that still feels like yours when the title is removed.”</blockquote>
@@ -1297,7 +1347,10 @@ body{background:#17344d}
   <div id="hud">
     <div id="progress"><div id="pfill"></div></div>
     <div id="hudrow">
-      <div class="hudchip" id="lvl">PRESS START</div>
+      <div id="hudleft">
+        <div class="hudchip" id="lvl">PRESS START</div>
+        <button class="hudchip" id="restartTop" type="button" aria-label="Restart journey">↻ RESTART</button>
+      </div>
       <div id="right">
         <div class="hudchip" id="year">YEAR <b>2006</b></div>
         <div class="hudchip" id="xp">XP <b>0</b></div>
@@ -1395,7 +1448,7 @@ var zones = [
   {s:5200,  name:"LEVEL 2 · STARTUP LIFE",top:"#ff9b29", bot:"#ffe6a6", stars:0,   outfit:"o-hacker"},
   {s:8200,  name:"LEVEL 3 · THE CORPORATE",top:"#54b7e7",bot:"#d3f0ff",stars:0,   outfit:"o-banker"},
   {s:15800, name:"BONUS · SIDE QUESTS",   top:"#9d83df", bot:"#f4d1e9", stars:0,   outfit:"o-teacher"},
-  {s:26200, name:"LEVEL 4 · THE MATERIAL",top:"#278f99", bot:"#8ad8c8", stars:.12,outfit:"o-pilot"},
+  {s:26200, name:"LEVEL 4 · THE FRONTIER",top:"#278f99", bot:"#8ad8c8", stars:.12,outfit:"o-pilot"},
   {s:31400, name:"QUEST COMPLETE",        top:"#6551bd", bot:"#de76b3", stars:.55,outfit:"o-champ"}
 ];
 var BONUS_ZONE = 4;
@@ -1405,7 +1458,7 @@ var OUTFITS = ["o-base","o-builder","o-hacker","o-banker","o-teacher","o-pilot",
 var GROUNDS = [[0,"g0"],[1400,"g1"],[5200,"g2"],[8200,"g3"],[15800,"g4"],[18600,"g5"],[23400,"g7"]];
 
 /* ---- years keyed by path distance s ---- */
-var YEARS = [[0,2006],[1400,2006],[5200,2012],[8200,2014],[10560,2017],[12280,2018],[13800,2021],[15800,2024],[26200,2024],[28130,2025],[29280,2026],[32800,2026]];
+var YEARS = [[0,2006],[1400,2006],[5200,2011],[6470,2012],[8200,2014],[10560,2017],[12280,2018],[13800,2021],[15800,2024],[26200,2024],[28130,2025],[29280,2026],[32800,2026]];
 
 /* ---- coins: world x + height above ground ---- */
 var COINS = [
@@ -1830,7 +1883,7 @@ addEventListener("keydown", function(e){
   }
 }, {passive:false});
 
-document.getElementById("again").addEventListener("click", function(){
+function restartRun(){
   xp=0; xpEl.textContent=0;
   coinObjs.forEach(function(co){ co.got=false; co.el.classList.remove("got","collected"); });
   monsterObjs.forEach(function(monster){ monster.stomped=false; monster.el.classList.remove("stomped","gone"); });
@@ -1839,7 +1892,9 @@ document.getElementById("again").addEventListener("click", function(){
   skillPlants.forEach(function(plant){ plant.classList.remove("grown"); });
   finalFlagRaised=false; finalFlag.classList.remove("raised");
   window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
-});
+}
+document.getElementById("again").addEventListener("click", restartRun);
+document.getElementById("restartTop").addEventListener("click", restartRun);
 
 /* ---- opening loader ---- */
 var loader = document.getElementById("loader"), loaderDone = false;
