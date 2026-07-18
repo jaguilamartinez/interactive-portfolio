@@ -460,8 +460,12 @@ body{background:#172142}
 .skill-plant.tree i em::before,.skill-plant.tree i em::after{content:"";position:absolute;width:43px;height:43px;background:var(--leaf);border:4px solid var(--ink);border-radius:50%;z-index:-1}.skill-plant.tree i em::before{left:-22px;top:19px}.skill-plant.tree i em::after{right:-22px;top:14px}
 .skill-plant.tree i em{animation:canopySway 3.2s ease-in-out calc(var(--delay,0s) + .9s) infinite;transform-origin:50% 100%}
 @keyframes canopySway{50%{transform:rotate(3deg)}}
-.skill-plant.flower i{width:8px;background:#4c9b4f;border:2px solid var(--ink);border-radius:5px}
-.skill-plant.flower i em{position:absolute;left:50%;top:-30px;width:54px;height:54px;translate:-50% 0;border:4px solid var(--ink);border-radius:50%;background:radial-gradient(circle,#ffd24a 0 9px,var(--petal) 10px 25px);clip-path:polygon(50% 0,63% 22%,85% 8%,83% 34%,100% 50%,77% 61%,91% 86%,63% 78%,50% 100%,38% 78%,10% 89%,23% 60%,0 50%,20% 35%,12% 9%,38% 22%)}
+.skill-plant.flower i{width:82px;background:none;border:0}
+.skill-plant.flower i::before{content:"";position:absolute;left:37px;bottom:0;width:8px;height:100%;background:linear-gradient(90deg,#347e42,#72bd55,#347e42);border:2px solid var(--ink);border-radius:6px;box-sizing:border-box}
+.skill-plant.flower i::after{content:"";position:absolute;left:13px;bottom:23%;width:24px;height:13px;background:#78be4d;border:2px solid var(--ink);border-radius:90% 10% 90% 10%;rotate:17deg;box-shadow:33px 15px 0 -1px #78be4d,18px -28px 0 -2px #78be4d}
+.skill-plant.flower i u{position:absolute;left:39px;bottom:7px;width:6px;height:72%;background:#4c9b4f;border:2px solid var(--ink);border-radius:5px;transform-origin:50% 100%;z-index:-1;text-decoration:none}.skill-plant.flower i u:first-of-type{height:72%;rotate:-24deg}.skill-plant.flower i u:last-of-type{height:59%;rotate:27deg}
+.skill-plant.flower i em{position:absolute;width:46px;height:46px;border:3px solid var(--ink);border-radius:50%;background:radial-gradient(circle,#ffd24a 0 8px,var(--petal) 9px 22px);clip-path:polygon(50% 0,63% 22%,85% 8%,83% 34%,100% 50%,77% 61%,91% 86%,63% 78%,50% 100%,38% 78%,10% 89%,23% 60%,0 50%,20% 35%,12% 9%,38% 22%);filter:drop-shadow(0 3px 0 rgba(32,33,63,.15))}
+.skill-plant.flower i em:nth-of-type(1){left:18px;top:-27px}.skill-plant.flower i em:nth-of-type(2){left:-4px;top:26%;scale:.78}.skill-plant.flower i em:nth-of-type(3){right:-3px;top:43%;scale:.68}
 .skill-plant.creativity{--leaf:#db4c75}.skill-plant.making{--leaf:#56b35a}.skill-plant.analytical{--petal:#ef6b61}.skill-plant.code{--petal:#f29b38}
 .skill-plant b,.skill-plant span{position:absolute;left:0;right:0;opacity:0;transform:translateY(8px)}
 .skill-plant.grown b,.skill-plant.grown span{animation:plantLabel .45s ease-out calc(var(--delay,0s) + .72s) forwards}
@@ -609,6 +613,7 @@ body{background:#172142}
 #player:not(.powered-up) .hero-boot{fill:#f5f2ea!important}
 #player:not(.powered-up) .hero-boot-line{stroke:#aeb5c2!important}
 #player.powered-up .hero-casual-detail{display:none}
+.hero-emblem-lock{transform-box:fill-box;transform-origin:center;transform:scaleX(var(--dir,1))}
 #player.powered-up .hero-svg{animation:heroPowerUp .7s ease-out}
 @keyframes heroPowerUp{0%{filter:brightness(1) drop-shadow(0 3px 0 rgba(32,33,63,.12));transform:scale(.82)}35%{filter:brightness(2.3) drop-shadow(0 0 18px #ffd24a);transform:scale(1.12)}65%{filter:brightness(1.35) drop-shadow(0 0 12px #55bee9);transform:scale(.96)}100%{filter:brightness(1) drop-shadow(0 3px 0 rgba(32,33,63,.12));transform:scale(1)}}
 #player.flying.powered-up .hero-svg{animation:none;transform:scale(.84) translateY(-3px)}
@@ -714,8 +719,8 @@ body{background:#172142}
     <div class="skill-garden" style="left:4720px">
       <div class="sg-title">WHAT I CARRIED FORWARD</div>
       <div class="skill-plant tree creativity" style="--score:5;--delay:0s"><i><em></em></i><b>CREATIVITY</b><span>5/5</span></div>
-      <div class="skill-plant flower analytical" style="--score:4;--delay:.12s"><i><em></em></i><b>ANALYTICAL<br>THINKING</b><span>4/5</span></div>
-      <div class="skill-plant flower code" style="--score:3;--delay:.24s"><i><em></em></i><b>CODE</b><span>3/5</span></div>
+      <div class="skill-plant flower analytical" style="--score:4;--delay:.12s"><i><u></u><u></u><em></em><em></em><em></em></i><b>ANALYTICAL<br>THINKING</b><span>4/5</span></div>
+      <div class="skill-plant flower code" style="--score:3;--delay:.24s"><i><u></u><u></u><em></em><em></em><em></em></i><b>CODE</b><span>3/5</span></div>
       <div class="skill-plant tree making" style="--score:4;--delay:.36s"><i><em></em></i><b>MAKING THINGS<br>REAL</b><span>4/5</span></div>
     </div>
 
@@ -989,8 +994,10 @@ body{background:#172142}
           <path class="hero-suit" d="M39 97h42c8 0 13 7 13 16v29H26v-29c0-9 5-16 13-16Z" fill="#2268bd" stroke="#20213f" stroke-width="3" stroke-linejoin="round"/>
           <g class="hero-casual-detail"><path d="M60 102v33" fill="none" stroke="#c4c8d1" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="116" r="1.7" fill="#7f8796"/><circle cx="60" cy="124" r="1.7" fill="#7f8796"/></g>
           <path class="hero-collar" d="M38 99q7 9 16 11l-4 8-17-13ZM82 99q-7 9-16 11l4 8 17-13Z" fill="#d83c4a" stroke="#20213f" stroke-width="3" stroke-linejoin="round"/>
-          <path class="hero-emblem" d="M60 115l10 6-4 12H54l-4-12Z" fill="#ffd24a" stroke="#d83c4a" stroke-width="2.5" stroke-linejoin="round"/>
-          <text class="hero-emblem" x="60" y="130" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="12" font-weight="900" fill="#d83c4a">J</text>
+          <g class="hero-emblem hero-emblem-lock">
+            <path d="M60 115l10 6-4 12H54l-4-12Z" fill="#ffd24a" stroke="#d83c4a" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="60" y="130" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="12" font-weight="900" fill="#d83c4a">J</text>
+          </g>
           <path class="hero-belt" d="M28 135h64v7H28Z" fill="#ffd24a" stroke="#20213f" stroke-width="2.5"/>
           <rect class="hero-belt" x="55" y="135" width="10" height="7" rx="2" fill="#d83c4a"/>
 
