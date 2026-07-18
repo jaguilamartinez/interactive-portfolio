@@ -70,6 +70,7 @@ body{font-family:var(--body-font);color:var(--ink);background:#0b1030;overflow-x
 #year b,#xp b{display:inline-flex;align-items:center;line-height:1;color:var(--gold);font-size:13px}
 #restartTop{pointer-events:auto;cursor:pointer;appearance:none;border-color:#fff;background:#da2b63;transition:transform .15s ease,box-shadow .15s ease}
 #restartTop:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+#restartTop .restart-icon{display:inline-flex;align-items:center;justify-content:center;margin-right:7px;font-family:Arial,sans-serif;font-size:24px;font-weight:900;line-height:.75}
 #hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:rgba(12,8,34,.82);border:3px solid #fff;border-radius:12px;color:#fff;font-family:var(--px-font);font-size:9px;line-height:1.9;padding:10px 14px;text-align:center;transition:opacity .5s;pointer-events:none}
 #hint .blink{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -1344,7 +1345,7 @@ body{background:#17344d}
     <div id="hudrow">
       <div id="hudleft">
         <div class="hudchip" id="lvl">PRESS START</div>
-        <button class="hudchip" id="restartTop" type="button" aria-label="Restart journey">↻ RESTART</button>
+        <button class="hudchip" id="restartTop" type="button" aria-label="Restart journey"><span class="restart-icon" aria-hidden="true">↻</span><span>RESTART</span></button>
       </div>
       <div id="right">
         <div class="hudchip" id="year">YEAR <b>2006</b></div>
@@ -1889,7 +1890,11 @@ function restartRun(){
   window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
 }
 document.getElementById("again").addEventListener("click", restartRun);
-document.getElementById("restartTop").addEventListener("click", restartRun);
+document.getElementById("restartTop").addEventListener("click", function(){
+  if ("scrollRestoration" in history) history.scrollRestoration="manual";
+  window.scrollTo(0,0);
+  window.location.reload();
+});
 
 /* ---- opening loader ---- */
 var loader = document.getElementById("loader"), loaderDone = false;
