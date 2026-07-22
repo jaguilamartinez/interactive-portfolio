@@ -445,7 +445,7 @@ body{background:#172142}
 .role-card{background:#eefaf2}.role-card::before{background:linear-gradient(90deg,#56b35a,#55bee9)}
 .side-degree{background:#fffdf4;border-color:#7665c7;box-shadow:0 9px 0 rgba(118,101,199,.32)}
 .side-degree::before{background:linear-gradient(90deg,#7665c7,#db4c75,#ffd24a);border-color:#4c3f91}
-.degree-cloud{width:360px}.phd-cloud{filter:hue-rotate(35deg)}
+.degree-cloud{width:360px}
 .lesson{background:#25264d;color:#fff;border-color:#111229;box-shadow:0 10px 0 #111229,0 0 0 7px rgba(255,210,74,.38);padding:22px 22px 20px}
 .lesson::before{left:-4px;right:auto;top:16px;width:18px;height:54px;background:#ffd24a;border:3px solid #111229;border-left:0;border-radius:0 8px 8px 0}
 .lesson .c-head{color:#ffd24a;margin-left:12px}.lesson .c-head .ic{color:#ffd24a}
@@ -930,6 +930,7 @@ body{background:#17344d}
   #xp b{font-size:11px}
   #player{--player-scale:.86}
   #hint{left:max(12px,env(safe-area-inset-left));right:104px;bottom:max(20px,env(safe-area-inset-bottom));transform:none;padding:8px 10px;font-size:7.5px;line-height:1.65}
+  .research-card,.research-cloud{translate:390px 24px}
   .levelsign .ls-name{font-size:19px}
   .levelsign .ls-sub{font-size:8px}
   .c-head{grid-template-columns:29px minmax(0,1fr);font-size:9px}.c-head .ic{width:29px;height:29px;padding:6px}
@@ -1011,7 +1012,7 @@ body{background:#17344d}
 
     <!-- ============ LEVEL 1 · BACKGROUND ============ -->
     <div class="levelsign light background-level" style="left:1500px">
-      <div class="ls-kicker">LEVEL 1 · 2006–2012</div>
+      <div class="ls-kicker">LEVEL 1 · 2006–2011</div>
       <div class="ls-name">BACKGROUND</div>
     </div>
 
@@ -1025,7 +1026,7 @@ body{background:#17344d}
 
     <div class="card story-card background-card credential-card" style="left:2330px">
       <div class="c-head"><svg class="ic"><use href="#i-bridge"/></svg><span>CIVIL ENGINEERING &amp; ARCHITECTURE TECHNOLOGIES</span></div>
-      <div class="c-body credential-year">2006–2012</div>
+      <div class="c-body credential-year">2006–2011</div>
     </div>
 
     <svg class="bridgeprop" style="left:2950px" width="620" height="200" viewBox="0 0 620 200">
@@ -1104,8 +1105,8 @@ body{background:#17344d}
     </div>
 
     <div class="career-stairs" style="left:8520px">
-      <span style="--h:42px"><b>2014</b></span><span style="--h:78px"></span><span style="--h:114px"><b>2017</b></span>
-      <span style="--h:150px"></span><span style="--h:186px"><b>2018</b></span><span style="--h:222px"></span><span style="--h:258px"><b>2024</b></span>
+      <span style="--h:42px"><b>2014</b></span><span style="--h:78px"></span><span style="--h:114px"><b>2016</b></span>
+      <span style="--h:150px"><b>2017</b></span><span style="--h:186px"><b>2018</b></span><span style="--h:222px"></span><span style="--h:258px"><b>2024</b></span>
     </div>
     <div class="career-landing" style="left:14820px"></div>
     <div class="career-ramp" style="left:15080px"></div>
@@ -1122,7 +1123,7 @@ body{background:#17344d}
       <div class="cf-plate"><b>2014</b> · RANK 1<br>Senior Data Scientist<br><span>Digital Payments &amp; eCommerce</span></div></div>
 
     <div class="checkflag" style="left:10560px;bottom:calc(var(--ground-h) + 114px)"><div class="cf-pole"></div><div class="cf-flag"></div>
-      <div class="cf-plate"><b>2017</b> · RANK 2<br>Data Science Manager<br><span>Digital Payments &amp; eCommerce</span></div></div>
+      <div class="cf-plate"><b>2016</b> · RANK 2<br>Data Science Manager<br><span>Digital Payments &amp; eCommerce</span></div></div>
     <div class="world-animal animal-crab banker-crab" style="left:10270px;bottom:calc(var(--ground-h) + 114px)" aria-hidden="true"><i></i><b></b></div>
 
     <div class="checkflag" style="left:11260px;bottom:calc(var(--ground-h) + 150px)"><div class="cf-pole"></div><div class="cf-flag"></div>
@@ -1176,7 +1177,7 @@ body{background:#17344d}
     </div>
 
     <div class="card lesson" style="left:15300px;bottom:calc(var(--ground-h) + 192px)">
-      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 3 · SCALE</span></div>
+      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 4 · SCALE</span></div>
       <div class="c-body">Scale = People × Platforms.<br><span class="lesson-note">Leading a team means creating clarity around the mission, trust through the culture and momentum through delivery. Platforms let that good work compound.</span></div>
     </div>
 
@@ -1206,11 +1207,17 @@ body{background:#17344d}
     </div>
 
     <div class="cloudplat" style="left:16380px;bottom:calc(var(--ground-h) + 2380px)"></div>
-    <div class="world-animal animal-bird bird-cyan" style="left:16410px;bottom:calc(var(--ground-h) + 2960px);--animal-scale:.78;animation-delay:-1.1s" aria-hidden="true"><i></i><b></b></div>
-    <div class="world-animal animal-bird bird-violet" style="left:16880px;bottom:calc(var(--ground-h) + 3150px);--animal-scale:1.05;animation-delay:-.5s" aria-hidden="true"><i></i><b></b></div>
+    <div class="world-animal animal-bird bird-cyan" style="left:16860px;bottom:calc(var(--ground-h) + 3000px);--animal-scale:.78;animation-delay:-1.1s" aria-hidden="true"><i></i><b></b></div>
+    <div class="world-animal animal-bird bird-violet" style="left:16900px;bottom:calc(var(--ground-h) + 3490px);--animal-scale:1.05;animation-delay:-.5s" aria-hidden="true"><i></i><b></b></div>
     <div class="card nopole sidequest-card program-card" style="left:16400px;width:390px;bottom:calc(var(--ground-h) + 2440px)">
       <div class="c-head"><svg class="ic"><use href="#i-book"/></svg><span>ESADE · TWO NEW PERSPECTIVES</span></div>
       <div class="c-body"><b>Programa Vicens Vives</b> and <b>General Management Program</b>. They gave me protected space to think beyond the next delivery. Every bigger role changes the questions; curiosity needs somewhere to go.</div>
+    </div>
+
+    <div class="cloudplat research-cloud" style="left:16120px;bottom:calc(var(--ground-h) + 3160px)"></div>
+    <div class="card nopole sidequest-card role-card research-card" style="left:16080px;width:420px;bottom:calc(var(--ground-h) + 3220px)">
+      <div class="c-head"><svg class="ic"><use href="#i-book"/></svg><span>RESEARCH AFFILIATE · UPC · 2025–NOW</span></div>
+      <div class="c-body">At the <b>Universitat Politècnica de Catalunya</b>, I keep a professional thread beyond my main role—close to research, new questions and the academic community where this journey began.</div>
     </div>
 
     <!-- the summit: camY 3800, walkable cloud floor 16330 → 18290 -->
@@ -1218,8 +1225,8 @@ body{background:#17344d}
     <div class="sunball" style="left:17560px;bottom:calc(var(--ground-h) + 4420px)"></div>
 
     <div class="card lesson" style="left:16960px;bottom:calc(var(--ground-h) + 3826px)">
-      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>SIDE QUEST LESSON · BALANCE</span></div>
-      <div class="c-body">Work will take every hour you give it.<br><span class="lesson-note">I have learned to protect time for family, friends, health and a life that has nothing to do with a job title. Good leaders should make that possible for their teams too.</span></div>
+      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>SIDE QUEST LESSON · CREATIVITY</span></div>
+      <div class="c-body">A professional life needs room beyond the main job.<br><span class="lesson-note">For me, teaching, learning and research create that room and keep me creative. Find something that lets this part of you express itself naturally.</span></div>
     </div>
     <div class="world-animal animal-turtle scholar-turtle" style="left:17610px;bottom:calc(var(--ground-h) + 3790px)" aria-hidden="true"><i></i><b></b></div>
 
@@ -1264,7 +1271,7 @@ body{background:#17344d}
     <div class="world-animal animal-turtle space-turtle" style="left:20990px" aria-hidden="true"><i></i><b></b></div>
 
     <div class="card lesson" style="left:21150px;bottom:calc(var(--ground-h) + 150px)">
-      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 4 · CRAFT</span></div>
+      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 5 · CRAFT</span></div>
       <div class="c-body">Stay close enough to the material to manage the work. Give good people room to manage themselves.<br><span class="lesson-note">Know the work well enough to remove friction—not to take ownership away.</span></div>
     </div>
 
@@ -1273,14 +1280,8 @@ body{background:#17344d}
       <div class="c-body">Now I lead AI Products &amp; UX. My job is to turn what AI can do into experiences people actually want to use: deciding where a person should stay in control, where the machine can help and how to earn trust one useful interaction at a time.</div>
     </div>
 
-    <div class="cloudplat degree-cloud phd-cloud" style="left:22210px;bottom:calc(var(--ground-h) + 250px)"></div>
-    <div class="card mini nopole side-degree degree-card material-card" style="left:22235px;bottom:calc(var(--ground-h) + 306px)">
-      <div class="c-head"><svg class="ic"><use href="#i-grad"/></svg><span>PhD · COMPUTATIONAL ENGINEERING</span></div>
-      <div class="c-body"><b>2026–2030?</b><br><span class="dim">Research Affiliate · UPC. Back where this run began—now with better questions.</span></div>
-    </div>
-
-    <div class="card lesson" style="left:22960px;width:380px;bottom:calc(var(--ground-h) + 220px)">
-      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 5 · PRODUCT</span></div>
+    <div class="card lesson" style="left:22310px;width:380px;bottom:calc(var(--ground-h) + 220px)">
+      <div class="c-head"><svg class="ic"><use href="#i-trophy"/></svg><span>LESSON 6 · PRODUCT</span></div>
       <div class="c-body">Stay close to the problem, but do not fall in love with diagnosing it. Understanding is the first 10%. The other 90% is product, change and getting people to choose it.<br><span class="lesson-note">Do not confuse a well-framed problem with a finished product.</span></div>
     </div>
 
@@ -1507,7 +1508,7 @@ var OUTFITS = ["o-base","o-builder","o-hacker","o-banker","o-teacher","o-pilot",
 var GROUNDS = [[0,"g0"],[1400,"g1"],[5200,"g2"],[8200,"g3"],[15800,"g4"],[18600,"g5"],[23400,"g7"]];
 
 /* ---- years keyed by path distance s ---- */
-var YEARS = [[0,2006],[1400,2006],[5200,2011],[6470,2012],[8200,2014],[10560,2017],[12280,2018],[13800,2021],[15800,2024],[26200,2024],[28130,2025],[29280,2026],[32800,2026]];
+var YEARS = [[0,2006],[1400,2006],[5200,2011],[6470,2012],[8200,2014],[10560,2016],[11260,2017],[12280,2018],[13800,2021],[15800,2024],[26200,2024],[28130,2025],[29280,2026],[32800,2026]];
 
 /* ---- coins: world x + height above ground ---- */
 var COINS = [
